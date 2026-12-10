@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 4 Science Challenge – Term 1</title>
+<meta name="claude:search" content="A daily science quiz hub for Grade 4 primary students following the Term 1 curriculum. Each lesson’s interactive multiple-choice exam unlocks on schedule, with a timer, instant feedback, limited attempts and a button to send results on WhatsApp. Includes a teacher certificate maker for the top student. Bright, playful card layout.">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#1e293b;--mute:#64748b;--line:#e2e8f0;--pri:#0d9488;--pri2:#0891b2;--ok:#16a34a;--bad:#dc2626;--gold:#d97706;--soft:#f0fdfa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mute:#94a3b8;--line:#334155;--soft:#134e4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mute:#94a3b8;--line:#334155;--soft:#134e4a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:22px;margin-bottom:16px}
+.hero h1{margin:4px 0;font-size:1.6rem}.hero p{margin:0;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.ch{font-size:.8rem;font-weight:700;color:var(--pri);text-transform:uppercase;margin:18px 4px 6px}
+.ls{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px}
+.ls b{display:block}.ls small{color:var(--mute)}.ls .n{width:36px;height:36px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--pri);flex:none}
+.ls.lock{opacity:.55}.tag{margin-left:auto;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--pri);flex:none}
+.new{background:#fde68a;color:#92400e}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 18px;background:var(--pri);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.alt{background:var(--soft);color:var(--pri)}.btn.wa{background:#16a34a}.full{width:100%}
+input,select{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);margin-bottom:8px;font-weight:600}
+.opt.ok{border-color:var(--ok);background:#dcfce7;color:#14532d}.opt.bad{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.timer{padding:6px 12px;border-radius:10px;background:var(--soft);color:var(--pri)}.warn{background:var(--bad);color:#fff}
+.exp{font-size:.9rem;color:var(--mute);margin-top:6px}
+.big{font-size:3rem;font-weight:900;color:var(--pri);margin:0}
+.cert{background:#fffdf5;color:#3b2f12;border:10px double var(--gold);border-radius:12px;padding:28px 18px;text-align:center}
+.cert h2{font-family:Georgia,serif;color:#92400e;margin:4px 0;font-size:1.7rem}.cert .nm{font-family:Georgia,serif;font-size:2rem;font-weight:700;border-bottom:2px solid var(--gold);display:inline-block;padding:0 12px;margin:10px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+  <div style="text-align:right;margin-bottom:8px"><button id="sb" class="btn alt" style="padding:8px 14px" onclick="SND=SND?0:1;st.set('snd',SND);$('sb').textContent=SND?'🔊 Sound on':'🔇 Sound off';fx.ok()">🔊 Sound on</button></div>
+  <div class="hero"><div>🔬 Science Challenge • Grade 4 • Term 1</div><h1>One lesson a day 🚀</h1><p>New exam every day at 7:00 PM. Top student wins a certificate! 🏆</p></div>
+  <div id="hub"></div>
+  <div id="exam" class="hide"></div>
+  <div id="cert" class="hide"></div>
+  <p style="text-align:center"><a class="btn alt" href="#certificate">🎓 Teacher: issue a certificate</a></p>
+</div>
+<script>
+const CONFIG={phone:"201202105960",teacher:"Science Teacher",start:"2026-12-07T19:00:00+02:00",mins:20,maxAttempts:3};
+const CH=["Nature in Our Surroundings","How Insects Grow","How Plants Grow","Properties of Light","Properties of Sound","The Force of Wind","The Force of Rubber","Soil, Water, and Life in Egypt"];
+const L=[[1,"Let’s Find Living Organisms"],[1,"How to Observe"],[1,"Colors and Shapes of Living Organisms"],[1,"Different Places… Different Living Organisms"],[1,"Desert Living Organisms"],[2,"Eggs and Larvae"],[2,"Pupae and Adults"],[2,"Body Structure of Adults"],[3,"Sowing Seeds"],[3,"After Sprouting"],[3,"Flowers and Fruits"],[3,"The Plant Body"],[4,"How Sunlight Travels"],[4,"Gathering Light"],[4,"Shadows and the Sun (1)"],[4,"Shadows and the Sun (2)"],[4,"Sun and Shade"],[5,"How Sound Is Produced"],[5,"Volume of Sound and Vibration"],[5,"How Sound Travels"],[6,"Wind-Powered Cars"],[6,"Sail Size"],[7,"Rubber Band-Powered Cars"],[7,"Power of Rubber Bands"],[8,"The Relationship Between the Ground and Water"],[8,"Transporting Giant Stone Statues"]];
+const Q={0:[
+["Which of these is a living organism?",["A frog","A stone","Water","A chair"],"A frog grows, feeds, moves and reproduces."],
+["Which of these is a non-living thing?",["Air","A tree","An ant","A bird"],"Air does not grow or reproduce."],
+["Living organisms can ___, but non-living things cannot.",["grow","break","melt","shine"],"Growth is a characteristic of life."],
+["The place where a living organism lives is called its ___.",["habitat","weather","shadow","season"],"A habitat gives the organism what it needs."],
+["Grasshoppers are usually found ___.",["near grass or trees","under the sea","on ice","inside rocks"],"Grass gives grasshoppers food and shelter."],
+["Why do some organisms live under stones?",["To hide and keep their bodies moist","To get more sunlight","To fly better","To grow leaves"],"Under stones it is shady, cool and damp."],
+["Rabbits prefer to live near grass and trees because ___.",["they feed on grass and find shade","they like loud places","they eat stones","they need snow"],"Grass is their food; trees give shade and protection."],
+["Which is NOT a characteristic of living organisms?",["Rusting","Growth","Reproduction","Movement"],"Rusting happens to iron, a non-living thing."],
+["A tree is a living organism because it ___.",["grows and reproduces","is tall","is brown","stays in one place"],"Living things grow and reproduce."],
+["Where would you most likely find a frog?",["Near a pond","On a sand dune","On a hot road","Inside a wall"],"Frogs need water and moist places."],
+["Which sentence is correct?",["Not all organisms can live in hot, dry deserts","All organisms can live in deserts","Fish live in deserts","Deserts have no living organisms"],"Only organisms adapted to heat and dryness live in deserts."],
+["Which pair is BOTH non-living?",["Water and air","Bird and ant","Tree and frog","Rabbit and grass"],"Water and air do not grow or reproduce."],
+["Living organisms need ___ to stay alive.",["food, water and air","toys and books","only sunlight","only stones"],"All living organisms need food, water and air."],
+["What happens when an organism lives in a place that doesn’t meet its needs?",["It may move away or die","It grows faster","Nothing changes","It turns into a stone"],"Without its needs it cannot survive there."],
+["The kinds of organisms you find differ from place to place because ___.",["each place has different conditions","all places are the same","organisms dislike people","of the clock time"],"Each habitat offers different light, water and food."],
+["Which of these can reproduce?",["A cat","A pencil","A rock","A cloud"],"Cats have babies; non-living things cannot."],
+["Which living organism does NOT move from place to place?",["A tree","A bird","A fish","A rabbit"],"Plants are living but stay in one place."],
+["A car moves, but it is non-living because it ___.",["cannot grow or reproduce","has wheels","is fast","is colorful"],"Moving alone does not make something alive."],
+["Which place could be a habitat for living organisms?",["All of these","A river","A desert","A garden"],"Living organisms live in many different places."],
+["Grass is a ___.",["living organism","non-living thing","kind of rock","kind of water"],"Grass grows and makes new plants."]
+],
+1:[
+["Which tool helps you see a small insect more clearly?",["Magnifying glass","Thermometer","Clock","Scissors"],"A magnifying glass makes things look bigger."],
+["What should you do first when you observe an organism?",["Look carefully and ask questions","Catch and squeeze it","Close your eyes","Run away"],"Observation starts with looking and wondering."],
+["We use our ___ to observe.",["senses","shoes","bags","pencils only"],"Seeing, hearing, touching and smelling help us observe."],
+["Where do we record our observations?",["In an observation card or notebook","On the wall","Nowhere","On our hands"],"Recording helps us remember and compare."],
+["Which tool measures the length of a leaf?",["A ruler","A magnifying glass","A cup","A mirror"],"A ruler measures length."],
+["Which information should an observation card include?",["Date, place and drawing","Your favorite food","A joke","Nothing"],"Date, place and a drawing make a good record."],
+["When you find an unknown insect, you should ___.",["not touch it with bare hands","put it in your mouth","step on it","throw stones at it"],"Some insects can sting or bite."],
+["After observing outdoors, you should ___.",["wash your hands","eat immediately","rub your eyes","leave the tools outside"],"Washing hands keeps us healthy."],
+["Drawing an organism helps us ___.",["notice its shape and parts","make it bigger","make it run","change its color"],"Drawing makes us look at details."],
+["Looking at an ant very closely is called ___.",["observing","sleeping","cooking","singing"],"Observing means looking carefully."],
+["Which sense do you use to notice a flower’s smell?",["Smell","Hearing","Taste","Sight"],"We smell with our nose."],
+["Which sense tells you a bird is singing?",["Hearing","Touch","Smell","Taste"],"We hear sounds with our ears."],
+["Why do we compare two leaves?",["To find differences and similarities","To make them grow","To break them","To change their color"],"Comparing shows what is the same and what is different."],
+["Which is a SAFE way to observe a bee?",["Watch it from a distance","Hold it in your hand","Shake its flower","Chase it"],"Bees can sting if disturbed."],
+["A good observer writes down ___.",["what he really sees","what he imagines","only the weather","nothing"],"Scientists record real observations."],
+["Which question is a good observation question?",["What color is this beetle?","What is your name?","What time is lunch?","Where is my bag?"],"Good questions are about the organism."],
+["After observing a living organism, we should ___.",["return it to its habitat","keep it in a closed box forever","throw it away","hurt it"],"We respect living organisms."],
+["Why do we write the place where we found an organism?",["Different organisms live in different places","To make the card longer","It is not important","To get a prize"],"The place tells us about its habitat."],
+["Which is NOT an observation tool?",["A football","A magnifying glass","A ruler","A notebook"],"A football is for playing."],
+["Observing the same plant every week helps us see how it ___.",["changes and grows","talks","walks","sleeps"],"Repeated observation shows changes over time."]
+],
+2:[
+["Living organisms differ in their ___.",["colors, shapes and sizes","names only","clocks","numbers"],"Organisms look very different from each other."],
+["A grasshopper is green so it can ___.",["hide among the grass","fly faster","swim","glow at night"],"Its color matches its habitat."],
+["Bright flower colors help to ___.",["attract insects","scare the sun","make rain","keep stones away"],"Insects visit colorful flowers."],
+["Hiding by having a color like the surroundings is called ___.",["camouflage","reproduction","breathing","melting"],"Camouflage helps animals hide."],
+["Why is a desert fox’s fur sandy-colored?",["To blend with the sand","To look like snow","To attract bees","To stay wet"],"Sandy fur hides it in the desert."],
+["Leaves of different plants ___.",["have different shapes","all look the same","have no shape","are all round"],"Leaf shapes vary between plants."],
+["A butterfly’s colorful wings may help it ___.",["find a mate or warn enemies","dig holes","swim","eat stones"],"Colors send messages to other animals."],
+["Which animal has a hard shell for protection?",["A turtle","A rabbit","A bird","A frog"],"The shell protects the turtle."],
+["A fish has a smooth, long body shape that helps it ___.",["swim easily","climb trees","dig sand","fly"],"Its shape moves easily through water."],
+["A cactus has thick stems to ___.",["store water","catch fish","make noise","fly"],"Thick stems keep water in dry places."],
+["Which is TRUE?",["Shape and color help organisms survive","Color is never useful","All animals are brown","All plants are the same"],"Their features suit their habitat."],
+["A green caterpillar on a green leaf is hard to see because of its ___.",["color","sound","smell","age"],"Its color matches the leaf."],
+["A bird with a sharp, hooked beak can ___.",["tear meat","suck nectar","drink only","dig soil"],"Beak shape matches the food it eats."],
+["Ladybugs are bright red to ___.",["warn enemies not to eat them","hide in grass","keep warm","look like stones"],"Bright colors can be a warning."],
+["Plants of the same kind have ___ leaves.",["similar","completely different","no","metal"],"Same kind of plant, similar leaves."],
+["Which helps us know the kind of a plant?",["The shape of its leaves and flowers","The time of day","Its price","The weather"],"Leaves and flowers help identify plants."],
+["An owl’s brown feathers help it ___.",["hide on tree bark","swim","shine","melt"],"Brown matches the tree bark."],
+["Why do some insects look like sticks?",["To hide from enemies","To be heavy","To make sounds","To swim"],"Looking like a stick is a type of camouflage."],
+["A long neck helps a giraffe to ___.",["reach high leaves","run under water","dig holes","hide in grass"],"Its body shape helps it get food."],
+["Colors and shapes of organisms are suitable for their ___.",["habitat and way of life","names","clocks","toys"],"Each feature helps the organism live where it lives."]
+],
+3:[
+["Fish live in water because they ___.",["breathe using gills","like sand","need snow","eat stones"],"Gills take oxygen from water."],
+["Which organism lives in a pond?",["A frog","A camel","A lizard","A scorpion"],"Frogs need water and moist places."],
+["Which place has many trees and animals?",["A forest","A desert","A road","A rock"],"Forests give food and shelter."],
+["Woodlice (pill bugs) live in ___ places.",["dark, damp","hot, dry","bright, windy","icy"],"They need moisture."],
+["Why do organisms differ from place to place?",["Each place has different conditions","They choose randomly","All places are the same","Because of people’s names"],"Light, water and food differ."],
+["Which organism lives in the sea?",["A dolphin","A rabbit","A cow","A pigeon"],"Dolphins live in the sea."],
+["Earthworms live ___.",["in the soil","in the sky","on ice","in the sea"],"Soil is moist and has food."],
+["Birds build nests in trees to ___.",["protect their eggs","swim","melt","hide from rain only"],"Trees keep eggs away from enemies."],
+["Which plant grows in water?",["Water lily","Cactus","Palm tree","Desert grass"],"Water lilies float on ponds."],
+["A sunny place and a shady place have different ___.",["light and temperature","names","colors only","times"],"Shade is cooler and darker."],
+["Which animal prefers shady places under stones?",["Pill bug","Eagle","Camel","Horse"],"Pill bugs hide from heat and light."],
+["A habitat must give an organism ___.",["food, water and shelter","toys","money","noise"],"These are its basic needs."],
+["Which organism lives on the seashore?",["A crab","A lion","A camel","A squirrel"],"Crabs live on beaches."],
+["If a pond dries up, fish will ___.",["die","fly away","grow bigger","live normally"],"Fish cannot live without water."],
+["Moss grows best in ___ places.",["wet, shady","hot, dry","windy, sandy","bright, dry"],"Moss needs moisture."],
+["Which habitat has the LEAST water?",["Desert","River","Sea","Pond"],"Deserts get very little rain."],
+["Monkeys live in forests because they ___.",["climb trees and eat fruits","need sand","swim deep","eat stones"],"Forests give food and shelter."],
+["Which is TRUE?",["Each organism lives where its needs are met","All organisms live in the sea","Organisms can live anywhere","Plants live only in deserts"],"Habitats suit organisms."],
+["Ducks have webbed feet to ___.",["swim","climb","dig","run on sand"],"Webbed feet push water."],
+["We found ants near the school garden. The garden is their ___.",["habitat","food only","shadow","weather"],"The place where they live is their habitat."]
+],
+4:[
+["The desert is ___.",["hot and dry","cold and wet","full of rivers","always rainy"],"Deserts get little rain."],
+["The camel is called the ship of the desert because it ___.",["can travel long distances in the desert","swims","flies","lives in the sea"],"Camels cross deserts easily."],
+["A camel stores ___ in its hump.",["fat","water only","sand","stones"],"The hump stores fat for energy."],
+["Camels have wide feet to ___.",["walk on sand without sinking","swim","climb trees","dig wells"],"Wide feet spread their weight."],
+["Long eyelashes protect camels’ eyes from ___.",["sand","rain","snow","insects only"],"Eyelashes keep sand out."],
+["A cactus has spines instead of wide leaves to ___.",["lose less water","catch fish","make shade","grow fruit"],"Spines reduce water loss."],
+["Cactus stems are thick to ___.",["store water","be heavy","make sound","attract fish"],"Thick stems keep water."],
+["Desert plants have long roots to ___.",["reach deep water","hold rocks","walk","breathe air"],"Water is deep under the sand."],
+["Many desert animals are active at night because ___.",["it is cooler","they like the dark only","they sleep in water","it rains at night"],"Nights in the desert are cooler."],
+["The fennec fox has big ears to ___.",["lose body heat","swim","carry food","dig"],"Big ears help it stay cool."],
+["Some desert animals live in holes under the sand to ___.",["escape the heat","find snow","swim","see the sun"],"It is cooler under the sand."],
+["Which animal lives in the desert?",["Scorpion","Dolphin","Frog","Whale"],"Scorpions live in hot, dry places."],
+["Which plant lives in the desert?",["Cactus","Water lily","Moss","Rice"],"Cactus is adapted to dryness."],
+["A camel can live many days without ___.",["drinking water","air","walking","sleeping"],"Camels drink a lot at once."],
+["A palm tree in an oasis gets water from ___.",["underground water","the sea","snow","clouds every day"],"Oases have water under the ground."],
+["Desert lizards have scaly skin that helps them ___.",["keep water inside the body","swim","fly","glow"],"Scales reduce water loss."],
+["Why can’t a fish live in the desert?",["There is no water","It is too dark","There is too much grass","It is too cold"],"Fish need water to live."],
+["Camels can close their ___ during sandstorms.",["nostrils","humps","legs","tails"],"Closing nostrils keeps sand out."],
+["Features that help desert organisms survive are called ___.",["adaptations","habitats","tools","seasons"],"Adaptations suit them to their habitat."],
+["Which animal can live in hot, dry deserts?",["Camel","Polar bear","Whale","Frog"],"Camels are adapted to deserts."]
+],
+5:[
+["Insects start their life as ___.",["eggs","adults","pupae","seeds"],"Most insects hatch from eggs."],
+["A butterfly lays its eggs on ___.",["leaves the larva can eat","stones","water","sand"],"The larva eats the leaves."],
+["What comes out of a butterfly egg?",["A larva (caterpillar)","A butterfly","A pupa","A seed"],"The egg hatches into a larva."],
+["A caterpillar is the ___ stage of a butterfly.",["larva","egg","adult","pupa"],"Caterpillar is another name for the larva."],
+["The main job of the larva is to ___.",["eat and grow","lay eggs","fly","sleep only"],"Larvae eat a lot to grow."],
+["A caterpillar grows by shedding its skin. This is called ___.",["molting","melting","flying","hatching"],"It sheds old skin to grow."],
+["Butterfly eggs are very ___.",["small","big","heavy","hot"],"You may need a magnifying glass."],
+["After hatching, the larva first eats ___.",["its eggshell","stones","meat","sand"],"Many caterpillars eat their eggshell first."],
+["How does a caterpillar change as it eats?",["It gets bigger","It gets smaller","It turns into a stone","It does not change"],"Eating makes it grow."],
+["Which tool helps us observe tiny insect eggs?",["Magnifying glass","Ruler","Thermometer","Clock"],"It makes small things look big."],
+["A butterfly lays eggs on leaves so the larvae can ___.",["find food quickly","swim","stay cold","fly"],"Larvae eat the leaves."],
+["Which is the correct order?",["Egg → Larva","Larva → Egg","Adult → Egg → Adult","Larva → Seed"],"The egg comes before the larva."],
+["A caterpillar has ___ body.",["a soft, long","a hard, round","no","a metal"],"Larvae are soft and long."],
+["Why should we not remove caterpillars from their food plant?",["They need it to eat","They like noise","They can swim","They need sand"],"The plant is their food."],
+["Larvae of different insects look ___.",["different","exactly the same","like stones","like adults always"],"Each insect has its own larva."],
+["Caterpillars use their ___ to chew leaves.",["mouthparts","wings","antennae","legs only"],"They chew with their mouthparts."],
+["A caterpillar’s green color helps it ___.",["hide on leaves","fly","swim","shine"],"Camouflage protects it."],
+["Which stage hatches?",["Egg","Adult","Pupa","Leaf"],"Eggs hatch into larvae."],
+["When we raise caterpillars in class we must ___.",["give them fresh leaves","keep them in water","shake the box","leave them without food"],"Fresh leaves keep them alive."],
+["Insects grow through different ___.",["stages","seasons only","colors only","homes"],"Each stage looks different."]
+],
+6:[
+["After the larva stage, a butterfly becomes a ___.",["pupa","egg","seed","larva again"],"Larva → pupa."],
+["During the pupa stage, the insect ___.",["does not eat","eats a lot","flies","lays eggs"],"The pupa stays still and changes inside."],
+["What comes out of a butterfly pupa?",["An adult butterfly","An egg","A caterpillar","A seed"],"The adult comes out of the pupa."],
+["The correct life cycle of a butterfly is ___.",["egg → larva → pupa → adult","egg → pupa → larva → adult","larva → egg → adult","adult → pupa → egg"],"This is complete metamorphosis."],
+["Inside the pupa, the body of the insect ___.",["changes into an adult","stays the same","turns to stone","melts away"],"Big changes happen inside."],
+["An adult butterfly feeds on ___.",["flower nectar","leaves","stones","meat"],"Adults sip nectar."],
+["The main job of the adult insect is to ___.",["lay eggs","molt","stay still","chew leaves only"],"Adults reproduce."],
+["Which insect does NOT have a pupa stage?",["Grasshopper","Butterfly","Beetle","Bee"],"Grasshopper nymphs look like small adults."],
+["A young grasshopper looks ___ its parent.",["similar to","very different from","like a worm","like a stone"],"It has no pupa stage."],
+["A grasshopper’s life cycle is ___.",["egg → nymph → adult","egg → larva → pupa → adult","pupa → egg","larva → adult → egg"],"Incomplete metamorphosis."],
+["Right after coming out of the pupa, a butterfly ___.",["dries and spreads its wings","eats leaves","swims","goes back inside"],"Its wings must dry before flying."],
+["Which stage has wings?",["Adult butterfly","Egg","Larva","Pupa"],"Only adults have wings."],
+["A pupa looks like it is ___.",["resting without moving","running","singing","eating"],"It stays still."],
+["The pupa hangs on a leaf or stem to ___.",["stay safe","drink water","fly","eat"],"It is protected there."],
+["Which stage eats leaves?",["Larva","Pupa","Egg","Adult butterfly"],"Caterpillars chew leaves."],
+["An adult butterfly drinks nectar using its ___.",["long tube-like mouthpart","wings","legs","antennae"],"It uncoils a long tube."],
+["The life cycle repeats when the adult ___.",["lays eggs","becomes a pupa","molts","sleeps"],"Eggs start a new cycle."],
+["Which is the LAST stage of a beetle’s life cycle?",["Adult","Pupa","Larva","Egg"],"Adult is the last stage."],
+["Why should we not touch a pupa?",["It may get hurt","It is hot","It is dangerous","It will fly"],"The pupa is fragile."],
+["How many stages does a butterfly’s life cycle have?",["Four","Two","Three","Six"],"Egg, larva, pupa and adult."]
+],
+7:[
+["The body of an adult insect is divided into ___ parts.",["three","two","four","six"],"Head, thorax and abdomen."],
+["The three body parts of an insect are ___.",["head, thorax and abdomen","head, legs and wings","head and tail","wings, legs and eyes"],"These are the main parts."],
+["An adult insect has ___ legs.",["six","four","eight","ten"],"All insects have six legs."],
+["Insect legs are attached to the ___.",["thorax","head","abdomen","wings"],"Legs grow from the thorax."],
+["Insect wings are attached to the ___.",["thorax","head","abdomen","legs"],"Wings grow from the thorax."],
+["Eyes and antennae are found on the ___.",["head","thorax","abdomen","legs"],"The head has sense organs."],
+["Insects use their antennae to ___.",["feel and smell","walk","fly","eat"],"Antennae sense the surroundings."],
+["A spider is NOT an insect because it has ___.",["eight legs","six legs","wings","antennae"],"Spiders have 8 legs and 2 body parts."],
+["Which is an insect?",["Ant","Spider","Earthworm","Snail"],"Ants have 6 legs and 3 body parts."],
+["How many antennae does an insect have?",["Two","One","Four","Six"],"Insects have one pair."],
+["The largest body part in many insects is the ___.",["abdomen","head","antenna","eye"],"The abdomen is usually biggest."],
+["Most adult insects have ___ wings.",["four","two","six","eight"],"Usually two pairs."],
+["Which body part has the mouthparts?",["Head","Thorax","Abdomen","Wings"],"We eat with our head; so do insects."],
+["A dragonfly, a bee and a beetle are all ___.",["insects","spiders","birds","fish"],"They share the insect body plan."],
+["A grasshopper’s back legs are long and strong to ___.",["jump","swim","dig","smell"],"Strong legs help it jump."],
+["Which statement is TRUE?",["All insects have six legs","All insects have eight legs","Insects have no head","Insects have two body parts"],"Six legs is an insect feature."],
+["Insects have a hard outer covering that ___.",["protects their body","makes them heavy","helps them swim","makes light"],"It works like armour."],
+["An ant has ___ body parts.",["three","two","five","one"],"Like all insects."],
+["Which animal has 8 legs?",["Spider","Ant","Bee","Fly"],"Spiders are not insects."],
+["An insect’s eyes help it ___.",["see","walk","breathe","lay eggs"],"Eyes are for seeing."]
+],
+8:[
+["A seed grows into a new ___.",["plant","animal","stone","insect"],"Seeds make new plants."],
+["Seeds need ___ to sprout.",["water, air and suitable warmth","only stones","only darkness","salt"],"These are the conditions for germination."],
+["When a seed begins to grow, we say it ___.",["sprouts (germinates)","melts","hatches","molts"],"Germination is the start of growth."],
+["The first part to come out of a seed is usually the ___.",["root","flower","fruit","leaf"],"The root grows down first."],
+["A seed without water will ___.",["not sprout","sprout faster","turn into a flower","become a fruit"],"Water is needed."],
+["Before sowing, we should ___.",["prepare the soil","burn the seeds","freeze the soil","cover pots with plastic forever"],"Loose soil helps seeds grow."],
+["How deep should small seeds be planted?",["Just under the soil surface","Very deep","On top of a rock","In water only"],"Small seeds need to reach light quickly."],
+["Bean and sunflower seeds look ___.",["different","the same","like stones","like eggs"],"Each plant has its own seeds."],
+["We water seeds ___.",["regularly but not too much","never","with salty water","only once a year"],"Too much water can rot seeds."],
+["What do the first small leaves come out of?",["The seed","A rock","The pot","An egg"],"The seedling grows from the seed."],
+["A young plant that grows from a seed is called a ___.",["seedling","pupa","larva","nymph"],"Seedling means baby plant."],
+["We put a label on a pot to ___.",["know the seed name and date","make it heavy","give it water","keep insects away"],"Labels help us record."],
+["Which is NOT needed for a seed to sprout?",["Loud music","Water","Air","Suitable temperature"],"Music is not needed."],
+["Seeds are found inside ___.",["fruits","roots","stones","leaves only"],"Fruits hold seeds."],
+["A hard seed coat helps to ___.",["protect the seed","make it grow faster","give it color","make it heavy"],"The coat protects what is inside."],
+["Which seed is the biggest?",["Bean seed","Basil seed","Sesame seed","Mustard seed"],"Bean seeds are large."],
+["To compare growth, we record the plant’s ___ every few days.",["height","name","smell only","price"],"Measuring height shows growth."],
+["Where does the root grow?",["Down into the soil","Up into the air","Sideways into the pot wall only","It does not grow"],"Roots grow downwards."],
+["The root helps the young plant to ___.",["take in water","make flowers","fly","catch insects"],"Roots absorb water."],
+["The correct order is ___.",["seed → sprout → seedling","seedling → seed → sprout","fruit → root → seed","sprout → seed"],"A seed sprouts and becomes a seedling."]
+],
+9:[
+["After sprouting, a seedling needs ___ to grow well.",["sunlight, water and air","darkness only","salt water","stones"],"These help the plant make its food."],
+["The first leaves that appear from the seed are called ___.",["seed leaves","flowers","roots","fruits"],"They come out first and feed the seedling."],
+["As the plant grows, its stem gets ___.",["taller and thicker","shorter","softer and smaller","invisible"],"Stems grow up and get stronger."],
+["New leaves that grow after the seed leaves are called ___.",["true leaves","roots","petals","seeds"],"True leaves look like the adult plant’s leaves."],
+["A plant kept in a dark place will ___.",["grow weak and pale","grow faster and greener","make many fruits","not change"],"Plants need light."],
+["Why do we move seedlings into bigger pots or the ground?",["To give roots more space","To make them stop growing","To hide them","To dry them"],"Roots need room to spread."],
+["Plants bend toward ___.",["light","darkness","walls","the floor"],"They grow toward light."],
+["To compare growth, we measure the plant’s height with a ___.",["ruler","thermometer","clock","cup"],"A ruler measures height."],
+["What happens if we forget to water a seedling for many days?",["It wilts","It grows faster","It flowers","Nothing"],"Without water it droops."],
+["As a plant grows, the number of its leaves ___.",["increases","decreases","stays zero","becomes one"],"More leaves grow."],
+["Leaves of a healthy plant are usually ___.",["green","black","white","transparent"],"Green leaves get light."],
+["Weeds near a seedling should be removed because they ___.",["take water and food from the soil","give it light","make it taller","protect it"],"Weeds compete with the plant."],
+["The roots of a growing plant ___.",["grow longer and spread","disappear","turn into leaves","stop growing"],"Roots grow with the plant."],
+["A good place for a pot is ___.",["near a sunny window","inside a closed box","under the bed","in the fridge"],"Sunlight helps growth."],
+["Which shows the plant is growing?",["It gets taller with more leaves","It gets shorter","Its leaves fall","It turns brown"],"Height and leaves increase."],
+["Leaves help the plant to ___.",["make its food","walk","drink from the air","hear"],"Leaves use light to make food."],
+["We record plant growth on a chart to ___.",["see changes over time","make it grow","decorate the class","water it"],"Charts show change."],
+["Too much water can make roots ___.",["rot","grow faster","turn green","become fruits"],"Roots need air too."],
+["The part that holds the plant up is the ___.",["stem","flower","seed","fruit"],"The stem supports the plant."],
+["Plants of the same kind grown in the same conditions grow ___.",["in a similar way","completely differently","backwards","into animals"],"Same conditions, similar growth."]
+],
+10:[
+["After growing for a while, many plants make ___.",["flowers","stones","eggs","wings"],"Flowers appear on grown plants."],
+["Fruits develop from ___.",["flowers","roots","stems","leaves"],"Flowers turn into fruits."],
+["Inside a fruit we find ___.",["seeds","roots","stones only","larvae"],"Fruits protect seeds."],
+["Bees visit flowers to collect ___.",["nectar","leaves","roots","stones"],"Nectar is a sweet liquid."],
+["Bright flower colors attract ___.",["insects","fish","stones","clouds"],"Insects help flowers make seeds."],
+["Which is a fruit?",["Tomato","Carrot","Potato","Lettuce leaf"],"A tomato has seeds inside."],
+["The colorful parts of a flower are the ___.",["petals","roots","stems","seeds"],"Petals attract insects."],
+["After the fruit forms, the petals usually ___.",["fall off","grow bigger","turn into roots","turn into leaves"],"Petals are no longer needed."],
+["Seeds from a fruit can grow into ___.",["new plants","insects","flowers only","stones"],"This continues the life cycle."],
+["The plant life cycle is ___.",["seed → seedling → plant → flower → fruit → seed","fruit → root → egg","flower → seed → stone","leaf → egg → flower"],"It starts and ends with seeds."],
+["Which fruit has many small seeds?",["Watermelon","Mango","Peach","Date"],"Watermelons have many seeds."],
+["A date fruit has ___.",["one seed","no seeds","hundreds of seeds","roots"],"Dates have one stone-like seed."],
+["When a flower is not visited by insects, it may ___.",["not make fruits","make more fruits","grow roots","fly away"],"Insects help fruit form."],
+["Flowers have a nice smell to ___.",["attract insects","scare animals","make rain","grow taller"],"Smell guides insects."],
+["Which part of the plant do we eat in an orange?",["Fruit","Root","Stem","Leaf"],"An orange is a fruit."],
+["A fruit protects the ___ inside it.",["seeds","roots","leaves","stems"],"It covers the seeds."],
+["After flowering and fruiting, some plants ___.",["dry up and die","turn into animals","start walking","become stones"],"Some plants live one season."],
+["Animals that eat fruits help to ___.",["spread the seeds","kill the plant","stop rain","remove roots"],"Seeds travel with them."],
+["Which flower part becomes the fruit?",["The bottom part in the center of the flower","The petals","The stem","The leaves"],"The center base grows into the fruit."],
+["Which plant part comes right before the fruit?",["Flower","Seed","Root","Seedling"],"Flower → fruit."]
+],
+11:[
+["The main parts of a plant are ___.",["roots, stem and leaves","head, thorax and abdomen","wings and legs","eyes and ears"],"Plants have roots, stem and leaves."],
+["Roots take ___ from the soil.",["water","light","air only","stones"],"Roots absorb water."],
+["Roots also help the plant to ___.",["stay fixed in the soil","fly","make flowers","see"],"Roots hold the plant."],
+["The stem carries water from the ___ to the leaves.",["roots","flowers","fruits","sky"],"The stem is like a pipe."],
+["Leaves make food for the plant using ___.",["sunlight","darkness","stones","sound"],"Leaves need light."],
+["Which part grows under the ground?",["Root","Leaf","Flower","Fruit"],"Roots grow in soil."],
+["Which part holds the leaves and flowers up?",["Stem","Root","Seed","Soil"],"The stem supports them."],
+["We eat the ___ of a carrot.",["root","flower","fruit","seed"],"A carrot is a root."],
+["We eat the ___ of lettuce.",["leaves","roots","fruits","seeds"],"Lettuce is leaves."],
+["Sugarcane is a thick ___ that stores sugar.",["stem","root","flower","leaf"],"We chew the stem."],
+["Leaves are usually ___ and flat.",["green","red","black","metal"],"Flat leaves catch light."],
+["If we cut the roots, the plant will ___.",["wilt and die","grow faster","make fruits","not change"],"It cannot get water."],
+["Which part makes seeds?",["Flower","Root","Stem","Leaf"],"Flowers make fruits and seeds."],
+["The stem of a tree is called the ___.",["trunk","root","petal","branch tip"],"A trunk is a woody stem."],
+["A colored water experiment shows that the stem ___.",["carries water up","makes food","absorbs light","makes seeds"],"The color rises through the stem."],
+["Plants of different kinds have ___ roots and leaves.",["different","identical","no","metal"],"Each plant is different."],
+["Which part is NOT a plant part?",["Wing","Root","Stem","Leaf"],"Wings belong to insects and birds."],
+["The thin lines on a leaf are called ___.",["veins","roots","petals","seeds"],"Veins carry water."],
+["Plant parts work ___ to keep the plant alive.",["together","separately","against each other","only at night"],"Each part has a job."],
+["Which part should face the sun?",["Leaves","Roots","Seeds","Soil"],"Leaves need sunlight."]
+],
+12:[
+["Sunlight travels in ___ lines.",["straight","curved","zigzag","circular"],"Light goes straight."],
+["A mirror can ___ sunlight.",["reflect","eat","melt","store"],"Mirrors bounce light back."],
+["When sunlight is reflected onto a wall, that spot becomes ___.",["brighter and warmer","darker and colder","wet","invisible"],"Reflected light carries light and heat."],
+["Reflected sunlight travels ___.",["in a straight line","in circles","backwards in time","only downward"],"Reflected light still goes straight."],
+["Reflecting light from 3 mirrors on one spot makes it ___ than 1 mirror.",["brighter and hotter","darker","colder","the same"],"More light = brighter and hotter."],
+["We should NEVER reflect sunlight into ___.",["people’s eyes","a wall","the ground","a box"],"It can hurt the eyes."],
+["Which object reflects light best?",["A mirror","A piece of wood","A cloth","A stone"],"Shiny smooth surfaces reflect well."],
+["To move the light spot on a wall, we ___ the mirror.",["tilt","break","cover","wash"],"Changing the angle moves the spot."],
+["Which tool shows how warm the light spot is?",["Thermometer","Ruler","Magnet","Clock"],"Thermometers measure temperature."],
+["A place lit by sunlight is ___ than a place in shadow.",["warmer","colder","wetter","darker"],"Sunlight warms things."],
+["Sunlight comes from the ___.",["Sun","Moon","mirror","ground"],"The Sun is the source."],
+["Light cannot pass through ___.",["a wooden board","clear glass","air","clean water"],"Wood blocks light."],
+["Three light spots overlapping looks ___.",["the brightest","the darkest","red only","invisible"],"Overlapping adds light."],
+["A mirror is a ___ source of light.",["not a","natural","main","hot"],"It only reflects light; it doesn’t make it."],
+["Which shows light travels straight?",["A sunbeam through a window","A bent spoon","A rainbow","A cloud"],"Sunbeams make straight paths."],
+["Why is the spot warmer than the area around it?",["It gets extra reflected sunlight","It is wet","It is in shadow","It is painted"],"More light = more heat."],
+["Which material is NOT good for reflecting light?",["Black cloth","Mirror","Shiny metal","Aluminum foil"],"Dark rough cloth absorbs light."],
+["When we move the mirror farther, the light still goes ___.",["straight","in a circle","back to the Sun","nowhere"],"Direction stays straight."],
+["A good way to send light to a dark corner is ___.",["using a mirror","using a stone","closing the window","using a black sheet"],"Mirrors redirect sunlight."],
+["Sunlight gives us both ___.",["light and heat","water and air","food and sound","wind and rain"],"The Sun warms and lights."]
+],
+13:[
+["A magnifying glass can ___ sunlight.",["gather","block completely","stop","make colder"],"It focuses light into a small spot."],
+["When the light spot made by a magnifying glass gets smaller, it becomes ___.",["brighter and hotter","darker","colder","bigger"],"Light is gathered in a small area."],
+["You must NEVER look at the ___ through a magnifying glass.",["Sun","book","leaf","insect"],"It can badly damage your eyes."],
+["A magnifying glass is made of ___.",["clear glass or plastic","wood","iron","paper"],"Light must pass through it."],
+["Gathered sunlight on black paper can make it ___.",["burn","freeze","get wet","grow"],"Small spot = very hot."],
+["To make the light spot smaller, we change the ___.",["distance between the lens and paper","color of the paper","time of day only","size of the room"],"Moving the lens focuses light."],
+["Which spot is the hottest?",["The smallest spot","The biggest spot","A shadow","All the same"],"Light is most gathered there."],
+["Black paper heats up faster than white paper because it ___.",["absorbs more light","reflects more light","is wet","is heavier"],"Dark colors absorb light."],
+["Magnifying glasses also make objects look ___.",["bigger","smaller","invisible","darker"],"That is why we use them to observe."],
+["Gathering light with a magnifying glass must be done ___.",["with a teacher’s supervision","near the eyes","on a friend’s skin","on dry grass"],"Safety first."],
+["The bigger the magnifying glass, the ___ light it can gather.",["more","less","no","same"],"A bigger lens catches more sunlight."],
+["Light passes ___ a magnifying glass.",["through","around only","under","nowhere"],"It is transparent."],
+["When the spot is big and dim, it is ___.",["less hot","very hot","burning","freezing"],"Light is spread out."],
+["Which is a SAFE use of a magnifying glass?",["Looking at an ant","Looking at the Sun","Burning a friend’s paper","Pointing at eyes"],"Observing small things is safe."],
+["Gathering light is like using ___ mirrors on one spot.",["many","no","broken","black"],"Both collect light in one place."],
+["Why should we not leave a magnifying glass in the sun near paper?",["It may start a fire","It will melt","It will rain","It will break"],"Gathered light is hot."],
+["A magnifying glass works best on a ___ day.",["sunny","cloudy","rainy","dark"],"It needs strong sunlight."],
+["The brightest part of the light spot is the ___ part.",["hottest","coldest","wettest","darkest"],"Brightness and heat go together."],
+["A magnifying glass gathers sunlight into a ___.",["small bright spot","big dark area","shadow","rainbow only"],"Light is collected in one spot."],
+["Gathering sunlight shows that sunlight carries ___.",["heat","water","sound","air"],"Concentrated light makes heat."]
+],
+14:[
+["A shadow forms when light is ___.",["blocked by an object","reflected by a mirror","gathered by a lens","very strong"],"Objects stop light."],
+["A shadow forms on the ___ side of the Sun.",["opposite","same","top","inside"],"The object is between the Sun and its shadow."],
+["Shadows of all objects at the same time point in ___ direction.",["the same","different","random","no"],"The Sun is in one place."],
+["In the morning, the Sun is in the ___.",["east","west","north","south"],"The Sun rises in the east."],
+["In the morning, shadows point toward the ___.",["west","east","south","sky"],"Opposite to the Sun."],
+["At noon, the Sun is high in the ___ (in Egypt).",["south","north","east","west"],"In Egypt the noon Sun is to the south."],
+["In the evening, the Sun is in the ___.",["west","east","north","ground"],"The Sun sets in the west."],
+["The Sun appears to move from ___.",["east to west","west to east","north to south","down to up"],"It rises east and sets west."],
+["As the Sun moves, shadows ___.",["move too","stay still","disappear forever","become colors"],"Shadows follow the Sun."],
+["Which tool shows directions?",["Compass","Thermometer","Ruler","Magnifying glass"],"A compass points north."],
+["A compass needle points to the ___.",["north","south","Sun","west"],"It always points north."],
+["On a cloudy day, shadows are ___.",["hard to see","darker","longer","colorful"],"There is little direct sunlight."],
+["Your shadow is in front of you. The Sun is ___ you.",["behind","in front of","under","inside"],"The shadow is opposite the Sun."],
+["Which object makes a shadow?",["A tree","Clear glass","Air","Clean water"],"Trees block light."],
+["A shadow has the same ___ as the object.",["outline shape","color","smell","weight"],"It looks like the object’s outline."],
+["Shadow direction changes during the day because ___.",["the Sun’s position changes","objects move","the ground moves","clouds change"],"The Sun appears to move."],
+["To see the Sun’s position, we use ___.",["shading glasses","a magnifying glass","bare eyes","a mirror"],"Never look directly at the Sun."],
+["Shadows move from ___ during the day.",["west to east","east to west","south to north","up to down"],"Opposite to the Sun’s movement."],
+["A shadow forms when there is ___.",["light and an object blocking it","water only","sound","wind"],"Light + blocking object = shadow."],
+["Can you make a shadow at night without any light?",["No","Yes, always","Only on grass","Only in water"],"A shadow needs light."]
+],
+15:[
+["Shadows are longest in the ___.",["early morning and late afternoon","noon","night","all day the same"],"The Sun is low then."],
+["Shadows are shortest at ___.",["noon","sunrise","sunset","midnight"],"The Sun is highest at noon."],
+["When the Sun is high in the sky, shadows are ___.",["short","long","colorful","missing always"],"High Sun = short shadow."],
+["When the Sun is low in the sky, shadows are ___.",["long","short","round","invisible"],"Low Sun = long shadow."],
+["To track shadows, we mark the tip of a stick’s shadow ___.",["every hour","once a year","at night","never"],"Regular marks show change."],
+["The marks of a shadow during the day form a line from ___.",["west to east","east to west","up to down","north to south only"],"Shadows move opposite to the Sun."],
+["At 9 a.m. a shadow points west. At 3 p.m. it points ___.",["east","west","south","nowhere"],"The Sun moved to the west."],
+["Shadow length and direction both change because ___.",["the Sun’s position changes","the stick grows","the ground moves","of the wind"],"The Sun moves across the sky."],
+["A sundial works because shadows ___.",["change in a regular way","never move","have colors","make sounds"],"Their position shows the time."],
+["At noon in Egypt, a shadow points to the ___.",["north","south","east","west"],"The Sun is in the south."],
+["Which is the correct order of the Sun’s path?",["East → South → West","West → South → East","North → East","South → North"],"It rises, climbs south, then sets."],
+["If your shadow is very short, the time is probably ___.",["around noon","sunrise","sunset","night"],"The Sun is high."],
+["We measure shadow length using a ___.",["ruler or tape","thermometer","compass","clock"],"Length needs a ruler."],
+["The same stick makes different shadows at different ___.",["times of day","colors","names","weights"],"Time changes the Sun’s place."],
+["A tall building has a long shadow in the ___.",["morning","noon","night","never"],"Low morning Sun."],
+["Shadows move in ___ direction to the Sun.",["the opposite","the same","a random","no"],"They are always opposite."],
+["Recording shadows helps us learn about the ___.",["Sun’s movement","Moon’s color","rain","wind"],"Shadows follow the Sun."],
+["At sunset, the Sun is in the west, so shadows point ___.",["east","west","north","south"],"Opposite the Sun."],
+["At 10 a.m. a shadow is shorter than at 8 a.m. because the Sun is ___.",["higher","lower","behind clouds","in the west"],"Higher Sun, shorter shadow."],
+["Which time gives the longest afternoon shadow?",["5 p.m.","12 p.m.","1 p.m.","2 p.m."],"Later afternoon = lower Sun."]
+],
+16:[
+["Ground in the sun is ___ than ground in the shade.",["warmer","colder","wetter","darker"],"Sunlight heats the ground."],
+["Ground in the shade is usually ___.",["cooler and damper","hotter and drier","brighter","burning"],"No direct sunlight there."],
+["We measure ground temperature using a ___.",["thermometer","ruler","compass","mirror"],"Thermometers measure temperature."],
+["When measuring ground temperature, we cover the thermometer bulb with ___.",["a little soil and shade it","our hand","water","nothing at all"],"So direct sunlight doesn’t affect it."],
+["Ground temperature in the sun is higher at ___ than in the morning.",["noon","sunrise","night","never"],"The Sun has heated it longer."],
+["Temperature in the shade changes ___ than in the sun.",["less","more","much faster","randomly"],"Shade gets no direct heat."],
+["Why do people sit under trees on hot days?",["Shade is cooler","Shade is hotter","Trees make rain","It is brighter"],"Trees block sunlight."],
+["Puddles in the sun dry ___ than puddles in the shade.",["faster","slower","at the same time","never"],"Heat dries water."],
+["Where does the ground feel wet longer?",["In the shade","In the sun","On a hot road","On a rooftop at noon"],"Less heat reaches it."],
+["Sunlight warms the ___.",["ground and air","Moon","shadows","night"],"The Sun heats the Earth."],
+["Plants that like shade grow well ___.",["under trees","in the hot desert sun","on rocks at noon","on sand dunes"],"They need less direct light."],
+["Animals rest in the shade at noon to ___.",["stay cool","get warm","find snow","swim"],"Shade protects from heat."],
+["Which is TRUE?",["The Sun warms places it shines on","Shade is always hotter","Sunlight has no heat","Ground temperature never changes"],"Sunlight brings heat."],
+["How should we read a thermometer?",["With eyes level to the liquid","From far away","Upside down","With eyes closed"],"Reading straight is accurate."],
+["A thermometer measures temperature in degrees ___.",["Celsius (°C)","meters","kilograms","liters"],"We use °C."],
+["Why is a shadow area darker?",["Sunlight is blocked","It is painted","It is wet","It is night"],"No direct light reaches it."],
+["In the morning, the sunny ground was 18°C. At noon it will likely be ___.",["higher","lower","0°C","the same"],"More sunshine = warmer."],
+["Wearing a hat in the sun helps by ___.",["making shade","making heat","reflecting rain","making noise"],"Shade keeps your head cool."],
+["To compare sun and shade fairly, we measure ___.",["at the same time","at different days","with different tools","only once"],"Same time keeps the test fair."],
+["The difference between sun and shade is caused by ___.",["sunlight","wind only","sound","people"],"Sunlight brings light and heat."]
+],
+17:[
+["Sound is produced when an object ___.",["vibrates","stops","melts","shines"],"Vibration makes sound."],
+["Vibrating means moving ___.",["back and forth quickly","very slowly once","in a straight line forever","upward only"],"Quick back-and-forth motion."],
+["When a drum is hit, its skin ___.",["vibrates","freezes","breaks","stays still"],"The vibration makes sound."],
+["If you hold a vibrating drum skin, the sound ___.",["stops","gets louder","gets higher","continues"],"No vibration, no sound."],
+["We produce our voice by vibration in our ___.",["throat","stomach","feet","hands"],"Vocal cords in the throat vibrate."],
+["Put your hand on your throat while speaking. You feel ___.",["vibration","heat only","nothing","water"],"The throat vibrates."],
+["Rice grains on a drum jump when the drum is hit because ___.",["the drum vibrates","the rice is alive","of the wind","of light"],"Vibrations move the grains."],
+["A guitar makes sound when its ___ vibrate.",["strings","holes","colors","stickers"],"Plucked strings vibrate."],
+["A ringing bell stops when we ___.",["touch it","look at it","paint it","move away"],"Touch stops the vibration."],
+["Which makes NO sound?",["An object that is not vibrating","A hit drum","A plucked string","A ringing bell"],"Sound needs vibration."],
+["A tuning fork placed in water makes ___.",["splashes","ice","fire","bubbles of air only"],"Its vibrations move the water."],
+["Which part of a cymbal vibrates?",["The metal plate","The floor","The air conditioner","The drummer’s shirt"],"The plate vibrates."],
+["When you speak, sound comes from ___.",["vibrating vocal cords","your eyes","your hair","your nails"],"Vocal cords vibrate."],
+["When you ring a bell, the part that vibrates is ___.",["the bell","your shoes","the floor far away","the window"],"The bell itself vibrates."],
+["Which instrument is played by hitting?",["Drum","Guitar","Flute","Violin"],"Hitting makes it vibrate."],
+["A stretched rubber band makes sound when we ___ it.",["pluck","look at","smell","freeze"],"Plucking makes it vibrate."],
+["The sound of a drum continues for a while because ___.",["it keeps vibrating","it is big","it is red","it is heavy"],"Vibration lasts a short time."],
+["Which shows that sound comes from vibration?",["Paper bits jumping on a speaker","A shadow","A mirror","A seed sprouting"],"The speaker vibrates."],
+["When a vibration stops, the sound ___.",["stops","gets louder","changes color","goes on forever"],"No vibration, no sound."],
+["All sounds are made by ___.",["vibrating objects","light","heat","shadows"],"Every sound comes from vibration."]
+],
+18:[
+["A loud sound is produced by a ___ vibration.",["big (strong)","small","no","cold"],"Bigger vibration = louder sound."],
+["A quiet sound is produced by a ___ vibration.",["small","big","fast light","hot"],"Small vibration = quiet sound."],
+["Hitting a drum harder makes the sound ___.",["louder","quieter","stop","disappear"],"The skin vibrates more."],
+["Rice on a drum jumps higher when the sound is ___.",["louder","quieter","stopped","far away"],"Bigger vibration moves rice more."],
+["How loud or quiet a sound is called its ___.",["volume","color","shape","weight"],"Volume = loudness."],
+["Plucking a rubber band gently makes a ___ sound.",["quiet","loud","bright","hot"],"Gentle pluck, small vibration."],
+["Which makes the loudest sound?",["Hitting a drum hard","Tapping a drum gently","Touching a drum","Looking at a drum"],"Hard hit = big vibration."],
+["To make your voice louder, you ___.",["push more air through your throat","close your mouth","whisper","hold your breath"],"Stronger vibration."],
+["Whispering makes ___ vibrations in the throat.",["small","very big","no","hot"],"That’s why it is quiet."],
+["Very loud sounds can ___.",["hurt our ears","help us sleep","make plants grow","cool the room"],"Protect your hearing."],
+["Turning the volume button on a TV changes how ___ the speaker vibrates.",["strongly","colorfully","slowly forever","quietly always"],"Bigger vibration = louder."],
+["Which is TRUE?",["The bigger the vibration, the louder the sound","The smaller the vibration, the louder the sound","Vibration does not affect sound","Loud sounds have no vibration"],"Loudness depends on vibration size."],
+["A guitar string pulled far before release gives a ___ sound.",["louder","quieter","no","colored"],"Bigger swing = louder."],
+["We should speak in a library with a ___ voice.",["quiet","very loud","shouting","screaming"],"Small vibration, quiet sound."],
+["Workers near loud machines wear ___.",["ear protectors","sunglasses","gloves only","hats only"],"They protect the ears."],
+["A bell hit softly makes ___ vibrations than one hit hard.",["smaller","bigger","equal","no"],"Soft hit, small vibration."],
+["Which tool shows vibration size clearly on a drum?",["Small beads or rice grains","A thermometer","A compass","A ruler alone"],"Their jumping shows vibration."],
+["If a drum sound gets quieter, its vibration is getting ___.",["smaller","bigger","hotter","faster"],"Vibration is fading."],
+["Loudness of sound is related to ___.",["the size of vibration","the color of the object","time of day","the weather"],"Size of vibration controls volume."],
+["Shouting near someone’s ear is ___.",["harmful","healthy","helpful","quiet"],"Loud sounds damage hearing."]
+],
+19:[
+["Sound travels from the source to our ___.",["ears","eyes","nose","hands"],"We hear with our ears."],
+["Sound can travel through ___.",["air, water and solids","nothing","air only","light only"],"Sound travels through matter."],
+["A string telephone works because sound travels through the ___.",["string","air only","light","paper color"],"The string vibrates."],
+["A string telephone works best when the string is ___.",["pulled tight","loose","cut","wet"],"Tight string carries vibration."],
+["If you pinch the string of a string telephone, the sound ___.",["stops","gets louder","gets higher","continues normally"],"Vibration can’t pass."],
+["Putting your ear on a table, you hear a tap clearly because sound travels through ___.",["solids","vacuum","light","shadow"],"Solids carry sound well."],
+["Fish can hear sounds because sound travels through ___.",["water","vacuum","light","shadow"],"Water carries sound."],
+["Sound CANNOT travel through ___.",["empty space (vacuum)","air","water","wood"],"It needs matter."],
+["Someone knocks on a closed door. You hear it because sound travels through ___.",["the door and air","light","shadow","nothing"],"Sound travels through solids and air."],
+["As you move away from a sound source, the sound becomes ___.",["quieter","louder","hotter","higher"],"Sound weakens with distance."],
+["Sound travels from a vibrating object as ___.",["vibrations","light rays","water drops","shadows"],"Vibrations pass on."],
+["When the string telephone’s string vibrates, the cup at the other end ___.",["vibrates too","stays still","melts","breaks"],"Vibration passes along."],
+["Which carries sound in a classroom?",["Air","Light","Shadow","Heat"],"Air carries voices."],
+["Which is TRUE?",["Sound needs a material to travel","Sound travels in empty space","Sound travels only in air","Sound cannot travel in water"],"It needs matter."],
+["In a string telephone, the cups ___.",["vibrate and pass the sound","block the sound","make light","stay still"],"The cups vibrate with the string."],
+["You hear a friend calling from another room because sound travels through ___.",["air","light","shadow","empty space"],"Air carries sound."],
+["A loose string in a string telephone makes the sound ___.",["weak or stop","louder","higher","colorful"],"A loose string doesn’t carry vibration well."],
+["A metal string telephone works because metal ___.",["carries vibrations","blocks sound","makes light","is shiny"],"Solids pass sound."],
+["Touching the string of a working string telephone, you feel ___.",["vibration","heat","water","nothing"],"Sound is vibration."],
+["Sound reaches us faster through ___ than through air.",["solids","nothing","vacuum","shadows"],"Solids carry sound faster."]
+],
+20:[
+["Wind is moving ___.",["air","water","light","soil"],"Wind is air in motion."],
+["Wind can make things ___.",["move","glow","grow","melt"],"Wind pushes objects."],
+["A wind-powered car moves because wind ___ its sail.",["pushes","pulls back","heats","lights"],"Air pushes the sail."],
+["A stronger wind makes the car go ___.",["farther","shorter","backward","nowhere"],"Stronger push, more movement."],
+["A weak wind makes the car go ___.",["a shorter distance","farther","faster","upward"],"Weaker push."],
+["The sail catches the wind because it is ___.",["wide and flat","thin like a needle","heavy like stone","round like a ball"],"More surface catches more air."],
+["We can make wind in class using a ___.",["fan","magnet","mirror","thermometer"],"A fan moves air."],
+["To measure how far the car moved, we use a ___.",["measuring tape","thermometer","compass","clock"],"Distance needs measuring."],
+["The car moves in ___ the wind is blowing.",["the same direction","the opposite direction","no direction","circles"],"Wind pushes it forward."],
+["Which uses wind power?",["Sailboat","Bicycle","Car engine","Lamp"],"Sails catch wind."],
+["Windmills use wind to ___.",["turn their blades","make shadows","store water","make light directly"],"Wind turns the blades."],
+["Putting the fan closer to the car makes the wind on the sail ___.",["stronger","weaker","zero","colder"],"Closer fan = stronger wind."],
+["In a fair test, we change only the ___.",["wind strength","car, sail and floor together","everything","nothing"],"Change one thing at a time."],
+["We cannot see the wind, but we can see its ___.",["effects on objects","color","shape","shadow"],"We see things move."],
+["A kite flies because of ___.",["wind","light","sound","heat only"],"Wind lifts it."],
+["Clothes on a line dry faster on a windy day because ___.",["moving air carries water away","wind is wet","wind is dark","it rains"],"Wind helps evaporation."],
+["Without wind, a wind-powered car will ___.",["not move","move fast","fly","go backward"],"No push."],
+["Which shows the wind is strong?",["Trees bending a lot","Still leaves","Calm water","A sleeping cat"],"Strong push bends trees."],
+["The force of wind is a ___.",["push","pull only","light","sound"],"Wind pushes things."],
+["We record results in a table to ___.",["compare distances","make wind","color the car","stop the fan"],"Tables help comparison."]
+],
+21:[
+["A bigger sail catches ___ wind.",["more","less","no","the same"],"More surface, more push."],
+["With the same wind, a car with a bigger sail moves ___.",["farther","shorter","backward","not at all"],"Bigger push from the wind."],
+["A small sail makes the car move ___ than a big sail.",["a shorter distance","farther","faster always","upward"],"Less wind is caught."],
+["To test sail size fairly, we keep the ___ the same.",["wind strength and car","sail size","nothing","result"],"Change only the sail size."],
+["In the sail size test, the thing we change is the ___.",["size of the sail","fan speed","floor","car wheels"],"Only one variable changes."],
+["What do we measure in the sail size test?",["The distance the car moves","The sail color","The room temperature","The time of day"],"Distance shows the result."],
+["Big ships with sails can move because ___.",["wide sails catch strong wind","sails are heavy","water pushes the sails","sails make light"],"Wind pushes big sails."],
+["Which sail will move the car the farthest?",["A large sail","A tiny sail","No sail","A sail with many holes"],"It catches the most wind."],
+["A sail with holes catches ___ wind.",["less","more","the same","all the"],"Air passes through holes."],
+["We repeat the test several times to ___.",["get reliable results","tire the car","waste time","change the sail"],"Repeating makes results trustworthy."],
+["Which material is good for a sail?",["Light paper or cloth","Heavy stone","Iron plate","Glass"],"Light materials catch wind easily."],
+["Both a bigger sail and stronger wind make the car go ___.",["farther","shorter","backward","slower"],"More push."],
+["In the same wind, which car moves the shortest distance?",["The car with the smallest sail","The car with the biggest sail","The car with a medium sail","All the same"],"The smallest sail catches the least wind."],
+["A sail works by catching the ___ of wind.",["force","color","sound","light"],"Wind force pushes."],
+["If the sail is made wider, the push of the wind becomes ___.",["greater","smaller","zero","cold"],"Wider sail = more force."],
+["Results showed: small sail 2 m, medium 4 m, large 6 m. We conclude ___.",["bigger sail, farther distance","smaller sail, farther distance","size doesn’t matter","the car is broken"],"Distance increases with size."],
+["Which part of a windmill acts like a sail?",["The blades","The door","The base","The roof"],"Blades catch wind."],
+["Wind that hits a sail ___ it.",["pushes","pulls back","heats","lights"],"Wind pushes the sail."],
+["A heavy sail may ___ the car.",["slow down","speed up","lift","push"],"Extra weight is harder to move."],
+["We record sail size results in a ___.",["table","song","drawing of the sun","letter"],"Tables organize data."]
+],
+22:[
+["A stretched rubber band can ___ things.",["move","melt","light","grow"],"Stretched rubber pushes back."],
+["When you stretch a rubber band and release it, it ___.",["returns to its shape","stays stretched","breaks always","melts"],"Rubber is elastic."],
+["Rubber is called ___ because it returns to its shape.",["elastic","hard","liquid","transparent"],"Elastic materials bounce back."],
+["A rubber band-powered car moves when the rubber band ___.",["goes back to its shape","stays still","is cut","is wet"],"Its return pushes the car."],
+["To launch the car, we ___ the rubber band first.",["stretch","freeze","paint","remove"],"Stretching stores energy."],
+["Which object uses rubber band power?",["A slingshot","A mirror","A compass","A thermometer"],"It uses stretched rubber."],
+["A stretched rubber band stores ___.",["energy","water","light","sound only"],"It is released when let go."],
+["After the car stops, the rubber band is ___.",["back to its shape","still stretched","broken","longer forever"],"It has released its energy."],
+["When releasing a rubber band, we must not point it at ___.",["people","the floor","a box","a wall"],"It can hurt."],
+["An unstretched rubber band ___ the car.",["cannot move","pushes far","lifts","spins"],"No stretch, no energy."],
+["Which is NOT elastic?",["A glass cup","A rubber band","A balloon","A spring"],"Glass doesn’t stretch back."],
+["Balls bounce because they are made of ___ materials.",["elastic","hard and brittle","liquid","wooden"],"Elastic balls spring back."],
+["The force of a rubber band is a ___.",["push or pull","light","heat","sound only"],"It is a force."],
+["To move the car again, we must ___ the rubber band again.",["stretch","cut","paint","wet"],"Stretching stores energy again."],
+["A rubber band-powered car moves in the direction ___.",["it is launched","opposite always","upward","random"],"It moves where it is pushed."],
+["To measure how far the car went, we use a ___.",["measuring tape","thermometer","compass","mirror"],"Distance is measured."],
+["An old rubber band that lost its stretch will make the car go ___.",["shorter","farther","faster","upward"],"Less elastic, less push."],
+["Wind and rubber can both ___ objects.",["move","melt","light","freeze"],"Both are forces."],
+["Which part of the car stores the energy?",["The stretched rubber band","The wheels","The car’s color","The floor"],"Stretched rubber stores energy."],
+["Rubber band power comes from the rubber trying to ___.",["return to its original shape","break","melt","stay long"],"That’s the elastic force."]
+],
+23:[
+["The more you stretch a rubber band, the ___ the car moves.",["farther","shorter","slower","less"],"More stretch, more force."],
+["Stretching a rubber band a little makes the car move ___.",["a short distance","very far","backward","upward"],"Small stretch, small force."],
+["In the test, the thing we change is ___.",["how much we stretch the rubber band","the car","the floor","the measuring tape"],"One variable only."],
+["Using two rubber bands instead of one makes the force ___.",["stronger","weaker","zero","the same"],"More rubber, more push."],
+["Results: 5 cm stretch → 1 m; 10 cm → 2 m. A 15 cm stretch will likely give ___.",["about 3 m","1 m","0 m","half a meter"],"The pattern increases."],
+["Stretching a rubber band too much may ___.",["break it","make it stronger forever","make it longer forever","make it glow"],"There is a limit."],
+["A thick rubber band gives ___ force than a thin one.",["more","less","no","the same"],"It is harder to stretch."],
+["To make the test fair, we use the same ___ each time.",["car and floor","stretch length","rubber band count only","nothing"],"Keep other things the same."],
+["Why do we test each stretch three times?",["To get reliable results","To get tired","To break the band","To waste time"],"Repeating checks results."],
+["The car moved 3 m with one rubber band. With two bands it will likely move ___.",["farther","shorter","0 m","backward"],"More force, more distance."],
+["How strong the rubber band force is depends on ___.",["how much it is stretched","its color","the time","the weather"],"Stretch decides the force."],
+["Which shows the greatest force?",["Stretched 20 cm","Stretched 5 cm","Stretched 10 cm","Not stretched"],"Biggest stretch, biggest force."],
+["To make the car go a shorter distance, we ___.",["stretch the rubber band less","stretch it more","add two bands","use a thick band"],"Less stretch, less force."],
+["We mark the starting line so that ___.",["all tests start at the same place","the car looks nice","the floor is clean","the band stretches"],"Fair measuring."],
+["The distance the car moved is the ___ of the test.",["result","tool","question","material"],"We measure it as the result."],
+["Rubber band force and wind force are similar because both ___.",["can be controlled to move things","are made of rubber","come from the Sun only","make light"],"Both forces move objects."],
+["The car moved the farthest when the rubber band was stretched ___.",["the most","the least","not at all","sideways"],"Biggest stretch, biggest force."],
+["Which graph pattern matches our results?",["Distance increases as stretch increases","Distance decreases","No change","Random"],"They increase together."],
+["When wearing safety goggles in this test we protect our ___.",["eyes","hands","feet","ears"],"A band could snap."],
+["We can control a rubber band-powered car by changing ___.",["the stretch","its color","its name","the clock"],"Stretch controls force."]
+],
+24:[
+["Rainwater flows from ___ places.",["high to low","low to high","dry to wet only","nowhere"],"Water flows downhill."],
+["Puddles form in ___ places after rain.",["low","high","sloped","dry sandy"],"Water collects in low ground."],
+["Water soaks into sand ___ than into clay.",["faster","slower","never","at the same speed"],"Sand grains have big gaps."],
+["Clay soil has ___ grains.",["very small","very big","no","metal"],"Small grains hold water."],
+["Sand has ___ grains.",["bigger","smaller","no","liquid"],"Bigger grains, bigger gaps."],
+["Which soil holds water the longest?",["Clay soil","Sandy soil","Gravel","Rocks"],"Clay keeps water."],
+["Why does water flow over a slope?",["Gravity pulls it down","Wind pushes it up","Light moves it","It is hot"],"Water goes downhill."],
+["To test which ground is lower, we can ___.",["pour water and watch where it flows","use a thermometer","look at the sky","use a magnet"],"Water shows the slope."],
+["The Nile flows from ___ in Egypt.",["south to north","north to south","east to west","west to east"],"It flows toward the Mediterranean."],
+["The Nile floods used to leave ___ soil on the land.",["fertile","poor","salty only","metal"],"Silt made the land rich."],
+["Most Egyptians live near the Nile because ___.",["it gives water for life and farming","it is cold","there is no sand","it is dark"],"Water supports life."],
+["Farmers in Egypt water crops using ___.",["Nile canals","sea water","sand","wind only"],"Canals carry Nile water."],
+["Sandy soil is common in the ___.",["desert","Nile Delta only","sea","river bottom"],"Deserts are sandy."],
+["Which is the best soil for farming?",["Soil with sand, clay and plant remains","Only stones","Only sand","Only salt"],"A good mix keeps water and air."],
+["Water that soaks into the ground can become ___.",["groundwater","sand","sunlight","wind"],"Wells use groundwater."],
+["Water soaks into gravel ___ than into clay.",["faster","slower","never","at the same speed"],"Gravel has big gaps."],
+["Water flows faster on a ___ slope.",["steep","flat","no","dry"],"Steeper = faster."],
+["Why do roads have drains on their sides?",["So rainwater flows away","For decoration","To keep sand","To make shade"],"Water flows to low drains."],
+["Soil and water together help ___ grow.",["plants","stones","metals","shadows"],"Plants need both."],
+["Living things gather near water in Egypt because water is ___.",["necessary for life","salty","dangerous","rare everywhere"],"No water, no life."]
+],
+25:[
+["Ancient Egyptians moved giant statues on ___.",["wooden sledges","cars","trains","planes"],"Sledges slid over sand."],
+["They poured water on the sand in front of the sledge to ___.",["make it easier to pull","cool the workers only","grow plants","make mud bricks"],"Wet sand reduces friction."],
+["The force that makes sliding hard is called ___.",["friction","gravity only","light","sound"],"Friction resists sliding."],
+["Wet sand has ___ friction than very dry sand.",["less","more","the same","no"],"The right amount of water firms the sand."],
+["Pulling on a smooth surface is ___ than on a rough surface.",["easier","harder","impossible","the same"],"Less friction."],
+["Putting round logs under a heavy object helps it ___.",["roll easily","stop","sink","break"],"Rolling reduces friction."],
+["Many workers pulled together with ropes to ___.",["make a bigger force","make less noise","stay warm","stop the statue"],"Forces add up."],
+["Huge stones were also moved along the Nile using ___.",["boats","camels only","balloons","wheels on water"],"Water transport was easier."],
+["Which is easier to pull?",["A box on wheels","A box on rough ground","A box on sand","A box on grass"],"Wheels reduce friction."],
+["A painting in an ancient tomb shows a worker pouring ___ in front of a sledge.",["water","oil only","sand","milk"],"It shows wet sand use."],
+["To test friction in class, we pull a block over ___.",["different surfaces","the same surface only","water","air"],"Compare surfaces."],
+["Pulling a sledge on dry sand is ___ than on wet sand.",["harder","easier","the same","always impossible"],"Dry sand has more friction."],
+["Heavier objects need ___ force to move.",["more","less","no","the same"],"More weight, more force."],
+["Ramps help lift heavy stones because ___.",["they make moving up easier","they are hot","they reflect light","they make sound"],"A slope reduces effort."],
+["Which shows good teamwork in ancient Egypt?",["Workers pulling ropes together","One worker alone","No workers","Animals sleeping"],"Teamwork made big forces."],
+["Too much water makes sand ___.",["muddy and hard to pull on","perfect","dry","smooth like ice always"],"The right amount matters."],
+["Friction can be useful because it helps us ___.",["walk without slipping","fly","see","hear"],"Friction gives grip."],
+["Round logs under a statue work like ___.",["wheels","sails","mirrors","magnets"],"Rolling makes moving easier."],
+["Why did ancient Egyptians use sledges?",["To slide heavy statues over sand","To fly","To make sound","To store water"],"Sledges slide on sand."],
+["Ancient Egyptians solved moving heavy statues using ___.",["science and smart ideas","magic","luck","wind only"],"They understood friction."]
+]};
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const t0=new Date(CONFIG.start).getTime(),openAt=i=>t0+i*864e5;
+function show(v){["hub","exam","cert"].forEach(x=>$(x).classList.toggle("hide",x!==v));scrollTo(0,0)}
+function hub(){let h="",now=Date.now(),last=-1;L.forEach((l,i)=>{if(now>=openAt(i))last=i});
+L.forEach((l,i)=>{if(i===0||L[i-1][0]!==l[0])h+=`<div class="ch">Chapter ${l[0]} • ${CH[l[0]-1]}</div>`;
+const open=now>=openAt(i),d=new Date(openAt(i)),ready=!!Q[i];
+let tag=!open?"🔒 "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}):!ready?"Soon":i===last?"NEW ⭐":"Open";
+h+=`<div class="card ls ${open&&ready?"":"lock"}" ${open&&ready?`role="button" onclick="intro(${i})" style="cursor:pointer"`:""}><span class="n">${i+1}</span><span><b>${esc(l[1])}</b><small>${ready?Q[i].length+" questions • "+CONFIG.mins+" min":"Questions coming soon"}</small></span><span class="tag ${i===last?"new":""}">${tag}</span></div>`});
+$("hub").innerHTML=h;show("hub")}
+let SND=st.get("snd",1),AC;
+function beep(f,d,t,v,dl){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(dl||0);o.type=t||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const fx={ok(){beep(660,.12);beep(880,.2,"sine",.15,.1)},bad(){beep(190,.3,"sawtooth",.08)},win(){[523,659,784,1047].forEach((f,i)=>beep(f,.28,"triangle",.16,i*.14))},tick(){beep(1000,.05,"square",.04)}};
+let X;
+function intro(i){const used=st.get("att"+i,0);$("exam").innerHTML=`<div class="card"><div class="ch" style="margin:0">Lesson ${i+1}</div><h2 style="margin:4px 0">${esc(L[i][1])}</h2>
+<p>✅ ${Q[i].length} MCQ • ⏱️ ${CONFIG.mins} minutes • 🔒 answer locks once chosen • 🔁 ${CONFIG.maxAttempts-used} of ${CONFIG.maxAttempts} attempts left</p>
+${used>=CONFIG.maxAttempts?`<p><b>You’ve used all your attempts. Great effort! 💪</b></p>`:`<label><b>Your full name</b><input id="nm" value="${esc(st.get("name",""))}" placeholder="e.g. Malak Ahmed Ali"></label><button class="full" onclick="go(${i})">Start Exam 🚀</button>`}
+<p><button class="btn alt full" onclick="hub()">← Back to lessons</button></p></div>`;show("exam")}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function go(i){const n=$("nm").value.trim();if(n.split(/\s+/).length<2){$("nm").focus();$("nm").placeholder="Please write your full name";$("nm").style.borderColor="var(--bad)";return}
+st.set("name",n);st.set("att"+i,st.get("att"+i,0)+1);
+X={i,n,q:shuf(Q[i]).map(q=>({t:q[0],c:q[1][0],o:shuf(q[1]),e:q[2],a:null})),k:0,s:0,t0:Date.now(),left:CONFIG.mins*60};
+X.tm=setInterval(()=>{X.left--;const el=$("tm");if(el){el.textContent=fmt(X.left);el.classList.toggle("warn",X.left<=120)}if(X.left<=10&&X.left>0)fx.tick();if(X.left<=0)finish()},1000);q()}
+const fmt=s=>String(Math.max(0,s)/60|0).padStart(2,"0")+":"+String(Math.max(0,s)%60).padStart(2,"0");
+function q(){const c=X.q[X.k];$("exam").innerHTML=`<div class="bar"><span>Q ${X.k+1} / ${X.q.length}</span><span id="tm" class="timer">${fmt(X.left)}</span></div>
+<div class="card"><h3 style="margin-top:0">${esc(c.t)}</h3>${c.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<div id="fb"></div>
+<button id="nx" class="full hide" onclick="next()">${X.k<X.q.length-1?"Next ➜":"Finish 🏁"}</button></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j))}
+function pick(j){const c=X.q[X.k];if(c.a!==null)return;c.a=c.o[j];const good=c.a===c.c;good?fx.ok():fx.bad();if(good)X.s++;
+document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(c.o[k]===c.c)b.classList.add("ok");else if(k===j)b.classList.add("bad")});
+$("fb").innerHTML=`<p class="exp"><b>${good?"Excellent! 🌟":"Not quite 💡"}</b> ${esc(c.e)}</p>`;$("nx").classList.remove("hide")}
+function next(){if(X.k<X.q.length-1){X.k++;q()}else finish()}
+function finish(){clearInterval(X.tm);setTimeout(()=>X.s/X.q.length>=.75?fx.win():fx.ok(),250);const tot=X.q.length,p=Math.round(X.s/tot*100),tt=fmt(Math.round((Date.now()-X.t0)/1000)),att=st.get("att"+X.i,1);
+const g=p>=90?"Excellent 🏆":p>=75?"Very Good 🌟":p>=50?"Good 👍":"Keep trying 💪";
+const msg=`🔬 Grade 4 Science – Lesson ${X.i+1}: ${L[X.i][1]}\n👤 ${X.n}\n✅ Score: ${X.s}/${tot} (${p}%) – ${g.replace(/ \S+$/,"")}\n⏱️ Time: ${tt}\n🔁 Attempt ${att}/${CONFIG.maxAttempts}`;
+$("exam").innerHTML=`<div class="card" style="text-align:center"><div>Well done, ${esc(X.n.split(" ")[0])}!</div><p class="big">${X.s}/${tot}</p><b>${p}% • ${g}</b><p>⏱️ ${tt} • Attempt ${att}/${CONFIG.maxAttempts}</p>
+<a class="btn wa full" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(msg)}">📲 Send my result to the teacher</a>
+<p><button class="btn alt full" onclick="hub()">← Back to lessons</button></p></div>`}
+function cert(){$("cert").innerHTML=`<div class="card"><h3 style="margin-top:0">🎓 Certificate maker</h3>
+<label>Student name<input id="cn" placeholder="Top student’s full name"></label>
+<label>Lesson<select id="cl">${L.map((l,i)=>`<option value="${i}">${i+1}. ${esc(l[1])}</option>`).join("")}</select></label>
+<label>Score<input id="cs" placeholder="e.g. 15/15"></label><button class="full" onclick="drawCert()">Create certificate ✨</button></div><div id="cv"></div>
+<p><a class="btn alt full" href="#">← Back to lessons</a></p>`;show("cert")}
+function drawCert(){const i=+$("cl").value;$("cv").innerHTML=`<div class="cert"><div style="font-size:2.4rem">🏆</div><h2>Certificate of Excellence</h2><div>Proudly presented to</div><div class="nm">${esc($("cn").value||"Student Name")}</div>
+<p>for achieving the <b>TOP SCORE (${esc($("cs").value||"—")})</b><br>in Grade 4 Science • Lesson ${i+1}: ${esc(L[i][1])}</p>
+<p style="font-size:.85rem">${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})} • ${esc(CONFIG.teacher)} • 📞 0${CONFIG.phone.slice(2)}</p><div style="font-size:.75rem;opacity:.7">Code: G4-${i+1}-${Date.now().toString(36).toUpperCase().slice(-5)}</div></div><p style="text-align:center;color:var(--mute)">📸 Take a screenshot and share it in the group!</p>`}
+function route(){location.hash==="#certificate"?cert():hub()}
+addEventListener("hashchange",route);route();$("sb").textContent=SND?"🔊 Sound on":"🔇 Sound off";
+</script>
+</body>
+</html>
