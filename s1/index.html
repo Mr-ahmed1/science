@@ -404,7 +404,7 @@ function pick(j){const c=X.q[X.k];if(c.a!==null)return;c.a=c.o[j];const good=c.a
 document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(c.o[k]===c.c)b.classList.add("ok");else if(k===j)b.classList.add("bad")});
 $("fb").innerHTML=`<p class="exp"><b>${good?"Excellent! 🌟":"Not quite 💡"}</b> ${esc(c.e)}</p>`;$("nx").classList.remove("hide")}
 function next(){if(X.k<X.q.length-1){X.k++;q()}else finish()}
-function finish(){clearInterval(X.tm);setTimeout(()=>X.s/X.q.length>=.75?fx.win():fx.ok(),250);const tot=X.q.length,p=Math.round(X.s/tot*100),tt=fmt(Math.round((Date.now()-X.t0)/1000)),att=st.get("att"+X.i,1);
+function finish(){clearInterval(X.tm);setTimeout(()=>X.s/X.q.length>=.75?fx.win():fx.ok(),250);setTimeout(()=>{if(X.s===X.q.length)perfect()},600);const tot=X.q.length,p=Math.round(X.s/tot*100),tt=fmt(Math.round((Date.now()-X.t0)/1000)),att=st.get("att"+X.i,1);
 const g=p>=90?"Excellent 🏆":p>=75?"Very Good 🌟":p>=50?"Good 👍":"Keep trying 💪";
 const msg=`🔬 Secondary 1 Science – ${LB(X.i)}: ${L[X.i][1]}\n👤 ${X.n}\n✅ Score: ${X.s}/${tot} (${p}%) – ${g.replace(/ \S+$/,"")}\n⏱️ Time: ${tt}\n🔁 Attempt ${att}/${CONFIG.maxAttempts}`;
 $("exam").innerHTML=`<div class="card" style="text-align:center"><div>Well done, ${esc(X.n.split(" ")[0])}!</div><p class="big">${X.s}/${tot}</p><b>${p}% • ${g}</b><p>⏱️ ${tt} • Attempt ${att}/${CONFIG.maxAttempts}</p>
@@ -418,6 +418,95 @@ function cert(){$("cert").innerHTML=`<div class="card"><h3 style="margin-top:0">
 function drawCert(){const i=+$("cl").value;$("cv").innerHTML=`<div class="cert"><div class="cf">🎈🎉✨🎊🌟</div><div class="seal">🏆<small>${KIND(i)==="F"?"CHAMPION":"TOP 1"}</small></div><div class="ct">${KIND(i)==="F"?"Marathon Champion":"Certificate of Excellence"}</div><div class="cs">Proudly presented to</div><div class="nm">${esc($("cn").value||"Student Name")}</div>
 <p>for achieving the <b>TOP SCORE (${esc($("cs").value||"—")})</b><br>in <b>Secondary 1 Science • ${LB(i)}: ${esc(L[i][1])}</b></p><p>🌟 Keep shining — the future is yours! 🌟</p>
 <div class="sg"><img src="${document.querySelector(".hero img").src}" alt="Teacher"><div><b>${esc(CONFIG.teacher)}</b><br>📞 0${CONFIG.phone.slice(2)}</div></div><div class="cd">${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})} • Code: S1-${i+1}-${Date.now().toString(36).toUpperCase().slice(-5)}</div></div><p style="text-align:center;color:var(--mute)">📸 Take a screenshot and share it in the group!</p>`}
+/* ===== Luxury certificate (canvas) + PDF + share ===== */
+let CV=null;
+const SUBJ=(document.title.match(/(Grade \d|Prep \d|Secondary \d)/)||["Science"])[0];
+const CODEP=SUBJ.replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+const lblOf=i=>typeof LB==="function"?LB(i):"Lesson "+(i+1);
+const kindOf=i=>typeof KIND==="function"?KIND(i):"L";
+async function drawCertCanvas(o){
+ try{await Promise.all([document.fonts.load('700 60px Cinzel'),document.fonts.load('80px "Great Vibes"')])}catch(e){}
+ const W=1754,H=1240,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ const G=(a,b,c1,d,st)=>{const g=x.createLinearGradient(a,b,c1,d);st.forEach((s,i)=>g.addColorStop(i/(st.length-1),s));return g};
+ const SER='Cinzel,Georgia,"Times New Roman",serif',SCR='"Great Vibes","Brush Script MT","Segoe Script",cursive',TXT='Georgia,"Times New Roman",serif';
+ const T=(t,xx,yy,f,fill,al,ls)=>{x.font=f;x.fillStyle=fill;x.textAlign=al||"center";try{x.letterSpacing=ls||"0px"}catch(e){}x.fillText(t,xx,yy);try{x.letterSpacing="0px"}catch(e){}};
+ // background
+ x.fillStyle=G(0,0,W,H,["#fffefa","#fff4d6","#fffefa"]);x.fillRect(0,0,W,H);
+ x.save();x.globalAlpha=.08;x.strokeStyle="#b8860b";x.lineWidth=1.3;for(let r=30;r<760;r+=13){x.beginPath();x.ellipse(W/2,H/2,r*1.7,r,0,0,7);x.stroke()}x.restore();
+ const rg=x.createRadialGradient(W/2,H/2,150,W/2,H/2,900);rg.addColorStop(0,"rgba(255,255,255,.9)");rg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+ // confetti in the outer band
+ let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;const cols=["#f59e0b","#ec4899","#8b5cf6","#06b6d4","#22c55e","#ef4444"];
+ for(let i=0;i<260;i++){const px=rnd()*W,py=rnd()*H,r=rnd(),a=rnd()*6;if(px>118&&px<W-118&&py>118&&py<H-118)continue;x.save();x.translate(px,py);x.rotate(a);x.fillStyle=cols[i%6];x.globalAlpha=.8;if(i%3)x.fillRect(-7,-3,14,6);else{x.beginPath();x.arc(0,0,5,0,7);x.fill()}x.restore()}
+ // frames
+ const fr=(i,w,st)=>{x.lineWidth=w;x.strokeStyle=st;x.strokeRect(i,i,W-2*i,H-2*i)};
+ fr(34,18,G(0,0,W,H,["#7a4b05","#f8e08e","#b8860b","#f8e08e","#7a4b05"]));
+ fr(58,4,"#c8962e");
+ x.lineWidth=7;x.strokeStyle=G(0,0,W,0,["#f59e0b","#ec4899","#8b5cf6","#06b6d4","#22c55e"]);x.strokeRect(74,74,W-148,H-148);
+ fr(92,2,"#d4a017");
+ [[92,92,1,1],[W-92,92,-1,1],[92,H-92,1,-1],[W-92,H-92,-1,-1]].forEach(q=>{x.save();x.translate(q[0],q[1]);x.scale(q[2],q[3]);x.strokeStyle="#c8962e";x.lineWidth=3;x.beginPath();x.arc(0,0,74,0,Math.PI/2);x.stroke();x.beginPath();x.arc(0,0,50,0,Math.PI/2);x.stroke();x.fillStyle="#f6c344";x.beginPath();x.moveTo(84,84);x.lineTo(98,70);x.lineTo(112,84);x.lineTo(98,98);x.fill();x.restore()});
+ // headings
+ T("\u2726   "+(o.org||"SCIENCE MARATHON")+"   \u2726",W/2,178,"700 32px "+SER,"#a16207","center","10px");
+ T("CERTIFICATE",W/2,296,"700 124px "+SER,G(400,0,1350,0,["#8a5a0b","#e8b84a","#d97706","#db2777","#7c3aed"]),"center","8px");
+ T(o.champ?"OF CHAMPIONSHIP":"OF EXCELLENCE",W/2,366,"700 48px "+SER,"#7c3aed","center","18px");
+ x.strokeStyle=G(300,0,1450,0,["rgba(200,150,46,0)","#c8962e","#c8962e","rgba(200,150,46,0)"]);x.lineWidth=3;x.beginPath();x.moveTo(300,410);x.lineTo(W/2-30,410);x.moveTo(W/2+30,410);x.lineTo(1454,410);x.stroke();
+ x.fillStyle="#d4a017";x.beginPath();x.moveTo(W/2,394);x.lineTo(W/2+16,410);x.lineTo(W/2,426);x.lineTo(W/2-16,410);x.fill();
+ T("This certificate is proudly presented to",W/2,478,"italic 40px "+TXT,"#7a5a1a");
+ // name
+ let nm=o.name||"Student Name",fs=150;x.font=fs+"px "+SCR;while(x.measureText(nm).width>1180&&fs>70){fs-=6;x.font=fs+"px "+SCR}
+ T(nm,W/2,628,fs+"px "+SCR,G(500,0,1250,0,["#9d174d","#be185d","#7c3aed"]));
+ const nw=Math.min(1250,x.measureText(nm).width+160);x.strokeStyle=G(W/2-nw/2,0,W/2+nw/2,0,["rgba(212,160,23,0)","#d4a017","rgba(212,160,23,0)"]);x.lineWidth=4;x.beginPath();x.moveTo(W/2-nw/2,660);x.lineTo(W/2+nw/2,660);x.stroke();
+ // body
+ T("for achieving the  "+(o.champ?"HIGHEST OVERALL SCORE":"PERFECT / TOP SCORE")+"  ("+o.score+")",W/2,730,"700 40px "+TXT,"#3b2f12");
+ let sub="in "+SUBJ+" Science  \u2022  "+o.lbl+(o.title?": "+o.title:"");let f2=38;x.font=f2+"px "+TXT;while(x.measureText(sub).width>1380&&f2>24){f2-=2;x.font=f2+"px "+TXT}
+ T(sub,W/2,786,f2+"px "+TXT,"#3b2f12");
+ T("\u2605  Keep shining \u2014 the future is yours!  \u2605",W/2,846,"italic 36px "+TXT,"#be185d");
+ // footer: teacher
+ const im=document.querySelector(".hero img"),px0=330,py0=962;
+ x.save();x.beginPath();x.arc(px0,py0,78,0,7);x.clip();if(im&&im.complete&&im.naturalWidth){try{x.drawImage(im,px0-78,py0-78,156,156)}catch(e){x.fillStyle="#e8d9a8";x.fillRect(px0-78,py0-78,156,156)}}else{x.fillStyle="#e8d9a8";x.fillRect(px0-78,py0-78,156,156)}x.restore();
+ x.lineWidth=9;x.strokeStyle=G(px0-80,py0-80,px0+80,py0+80,["#f8e08e","#a16207","#f8e08e"]);x.beginPath();x.arc(px0,py0,82,0,7);x.stroke();
+ T(o.teacher||"Science Teacher",px0+106,py0-6,"700 36px "+TXT,"#3b2f12","left");
+ T(o.phone||"",px0+106,py0+40,"30px "+TXT,"#7a5a1a","left");
+ x.strokeStyle="#c8962e";x.lineWidth=2;x.beginPath();x.moveTo(px0+106,py0+62);x.lineTo(px0+400,py0+62);x.stroke();T("Teacher",px0+106,py0+96,"italic 26px "+TXT,"#a16207","left");
+ // footer: date + code
+ T("Date: "+(o.date||""),W-330,py0-6,"700 32px "+TXT,"#3b2f12","right");
+ T("Verification code: "+(o.code||""),W-330,py0+40,"28px "+TXT,"#7a5a1a","right");
+ T("\u2714 Official Science Marathon certificate",W-330,py0+90,"italic 24px "+TXT,"#a16207","right");
+ // seal
+ x.save();x.translate(W/2,950);
+ x.fillStyle="#c026d3";x.beginPath();x.moveTo(-52,64);x.lineTo(-100,170);x.lineTo(-66,150);x.lineTo(-44,178);x.lineTo(-12,72);x.fill();
+ x.fillStyle="#7c3aed";x.beginPath();x.moveTo(52,64);x.lineTo(100,170);x.lineTo(66,150);x.lineTo(44,178);x.lineTo(12,72);x.fill();
+ x.shadowColor="rgba(120,80,0,.45)";x.shadowBlur=18;x.fillStyle=G(-110,-110,110,110,["#fff3b0","#f0b429","#a16207"]);x.beginPath();for(let i=0;i<48;i++){const a=i*Math.PI/24,r=i%2?94:108;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.shadowBlur=0;
+ x.strokeStyle="#7a4b05";x.lineWidth=3;x.beginPath();x.arc(0,0,78,0,7);x.stroke();
+ x.fillStyle=G(0,-72,0,72,["#fff8d6","#f6c344"]);x.beginPath();x.arc(0,0,72,0,7);x.fill();
+ T("\ud83c\udfc6",0,6,"56px serif","#000");T(o.champ?"CHAMPION":"TOP 1",0,52,"700 24px "+SER,"#5c3d00","center","2px");
+ x.restore();
+ return c}
+function pdfBlob(c){
+ const d=atob(c.toDataURL("image/jpeg",.92).split(",")[1]),W=842,H=595;let out="%PDF-1.4\n",xr=[];
+ const ob=(n,s)=>{xr[n]=out.length;out+=n+" 0 obj\n"+s+"\nendobj\n"};
+ ob(1,"<< /Type /Catalog /Pages 2 0 R >>");ob(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+ ob(3,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>");
+ ob(4,"<< /Type /XObject /Subtype /Image /Width "+c.width+" /Height "+c.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+d.length+" >>\nstream\n"+d+"\nendstream");
+ const ct="q "+W+" 0 0 "+H+" 0 0 cm /Im0 Do Q";ob(5,"<< /Length "+ct.length+" >>\nstream\n"+ct+"\nendstream");
+ const xo=out.length;out+="xref\n0 6\n0000000000 65535 f \n"+[1,2,3,4,5].map(n=>String(xr[n]).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n"+xo+"\n%%EOF";
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return new Blob([u],{type:"application/pdf"})}
+function dlPdf(){if(!CV)return;const b=pdfBlob(CV),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="Science-Certificate.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}
+async function shPdf(){if(!CV)return;const b=pdfBlob(CV),f=new File([b],"Science-Certificate.pdf",{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"My Science Certificate",text:"\ud83c\udfc6 I got a perfect score in the Science Marathon!"})}catch(e){}}
+ else{dlPdf();setTimeout(()=>window.open("https://wa.me/?text="+encodeURIComponent("\ud83c\udfc6 I got a perfect score in the Science Marathon! My certificate is attached. "+location.href),"_blank"),600)}}
+const certBtns='<div style="display:flex;gap:8px;margin-top:12px"><button style="flex:1" onclick="dlPdf()">\u2b07\ufe0f Download PDF</button><button class="btn wa" style="flex:1" onclick="shPdf()">\ud83d\udcf2 Share to WhatsApp</button></div>';
+const today=()=>new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+async function perfect(){
+ const i=X.i,o={name:X.n,score:X.s+"/"+X.q.length+" \u2022 100%",lbl:lblOf(i),title:kindOf(i)==="L"?L[i][1]:"",champ:kindOf(i)==="F",teacher:CONFIG.teacher,phone:"\ud83d\udcde 0"+CONFIG.phone.slice(2),date:today(),code:CODEP+"-"+(i+1)+"-"+Date.now().toString(36).toUpperCase().slice(-5)};
+ const c=await drawCertCanvas(o);CV=c;const d=document.createElement("div");d.className="card";d.style.textAlign="center";
+ d.innerHTML='<h3 style="margin-top:0">\ud83c\udf89 Perfect score! Here is your certificate</h3><img src="'+c.toDataURL("image/jpeg",.85)+'" alt="Your certificate" style="width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)">'+certBtns+'<p style="font-size:.85rem;opacity:.75">Tip: share it in your class group and let everyone see your success!</p>';
+ $("exam").appendChild(d);fx.win()}
+async function drawCert(){
+ const i=+$("cl").value,o={name:$("cn").value||"Student Name",score:$("cs").value||"\u2014",lbl:lblOf(i),title:kindOf(i)==="L"?L[i][1]:"",champ:kindOf(i)==="F",teacher:CONFIG.teacher,phone:"\ud83d\udcde 0"+CONFIG.phone.slice(2),date:today(),code:CODEP+"-"+(i+1)+"-"+Date.now().toString(36).toUpperCase().slice(-5)};
+ $("cv").innerHTML='<p style="text-align:center">\u23f3 Creating certificate\u2026</p>';
+ const c=await drawCertCanvas(o);CV=c;
+ $("cv").innerHTML='<img src="'+c.toDataURL("image/jpeg",.85)+'" alt="Certificate" style="width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)">'+certBtns}
+
 function route(){location.hash==="#certificate"?cert():hub()}
 addEventListener("hashchange",route);route();$("sb").textContent=SND?"🔊 Sound on":"🔇 Sound off";
 </script>
