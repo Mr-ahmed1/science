@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secondary 1 Integrated Science Marathon – Term 1</title>
+<meta name="claude:search" content="A science exam marathon hub for Secondary 1 (Secondary 1) students following the Term 1 curriculum, ending with a comprehensive final exam. Each lesson’s interactive multiple-choice exam unlocks on schedule, with a timer, instant feedback, limited attempts and a button to send results on WhatsApp. Includes a teacher certificate maker for the top student. Bright, playful card layout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#1e293b;--mute:#64748b;--line:#e2e8f0;--pri:#0d9488;--pri2:#0891b2;--ok:#16a34a;--bad:#dc2626;--gold:#d97706;--soft:#f0fdfa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mute:#94a3b8;--line:#334155;--soft:#134e4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mute:#94a3b8;--line:#334155;--soft:#134e4a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:22px;padding:22px;margin-bottom:16px}
+.hero h1{margin:4px 0;font-size:1.6rem}.hero p{margin:0;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.ch{font-size:.8rem;font-weight:700;color:var(--pri);text-transform:uppercase;margin:18px 4px 6px}
+.ls{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px}
+.ls b{display:block}.ls small{color:var(--mute)}.ls .n{width:36px;height:36px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--pri);flex:none}
+.ls.lock{opacity:.55}.tag{margin-left:auto;font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--pri);flex:none}
+.new{background:#fde68a;color:#92400e}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 18px;background:var(--pri);color:#fff;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn.alt{background:var(--soft);color:var(--pri)}.btn.wa{background:#16a34a}.full{width:100%}
+input,select{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);margin-bottom:8px;font-weight:600}
+.opt.ok{border-color:var(--ok);background:#dcfce7;color:#14532d}.opt.bad{border-color:var(--bad);background:#fee2e2;color:#7f1d1d}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700}
+.timer{padding:6px 12px;border-radius:10px;background:var(--soft);color:var(--pri)}.warn{background:var(--bad);color:#fff}
+.exp{font-size:.9rem;color:var(--mute);margin-top:6px}
+.big{font-size:3rem;font-weight:900;color:var(--pri);margin:0}
+.cert{position:relative;background:linear-gradient(#fffdf7,#fffdf7) padding-box,linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4,#22c55e,#f59e0b) border-box;border:7px solid transparent;color:#3b2f12;border-radius:20px;padding:36px 22px 26px;text-align:center;box-shadow:0 14px 34px #8b5cf655;overflow:hidden}
+.cert:before,.cert:after{content:"";position:absolute;left:0;right:0;height:12px;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6,#06b6d4,#22c55e,#f59e0b)}.cert:before{top:0}.cert:after{bottom:0}
+.cf{font-size:1.5rem;letter-spacing:8px}.seal{display:inline-grid;place-items:center;width:78px;height:78px;border-radius:50%;background:radial-gradient(#fef3c7,#d4a017);border:3px dashed #fffb;box-shadow:0 4px 12px #0003;font-size:1.7rem;line-height:1;margin:6px 0}.seal small{display:block;font-size:.55rem;font-weight:900;color:#5c3d00}
+.ct{font-family:Cinzel,Georgia,serif;font-size:1.5rem;font-weight:700;background:linear-gradient(90deg,#d97706,#db2777,#7c3aed,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0}.cs{font-style:italic;color:#7a5a1a}
+.cert .nm{font-family:"Great Vibes",Georgia,cursive;font-size:2.6rem;color:#be185d;border-bottom:2px solid #f9a8d4;display:inline-block;padding:0 16px;margin:6px 0}
+.sg{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-size:.85rem}.sg img{width:48px;height:48px;border-radius:50%;border:3px solid #e6c068;object-fit:cover}.cd{font-size:.72rem;opacity:.7;margin-top:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+  <div style="text-align:right;margin-bottom:8px"><button id="sb" class="btn alt" style="padding:8px 14px" onclick="SND=SND?0:1;st.set('snd',SND);$('sb').textContent=SND?'🔊 Sound on':'🔇 Sound off';fx.ok()">🔊 Sound on</button></div>
+  <div class="hero"><div style="display:flex;align-items:center;gap:14px"><img src="data:image/jpeg;base64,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" alt="Teacher" style="width:72px;height:72px;border-radius:50%;border:4px solid #fbbf24;object-fit:cover;flex:none"><div><div>🔬 Science Marathon • Secondary 1 • Term 1</div><div style="opacity:.9">📞 01202105960</div></div></div><h1>Your Term 1 challenge starts now 🚀</h1><p>A new exam every day at 7:00 PM 📚 a review exam after each block 📘 then a full-term exam every day until Jan 6 🏆</p></div>
+  <div id="hub"></div>
+  <div id="exam" class="hide"></div>
+  <div id="cert" class="hide"></div>
+  <p style="text-align:center"><a class="btn alt" href="#certificate">🎓 Teacher: issue a certificate</a></p>
+</div>
+<script>
+const CONFIG={phone:"201202105960",teacher:"Science Teacher",mins:20,maxAttempts:3};
+const CH=["Unit 1: The Aquatic Ecosystem","Unit 2: The Atmosphere","Full-Term Exams – Daily until Jan 6"];
+const T1=["The Hydrosphere on Planet Earth","Chemical Properties of Water","Physical Properties of Water","Aqueous Solutions and Their Properties","Biological Importance of Water","Biological Adaptations of Organisms in the Aquatic Environment","Effect of Atmospheric Gases on Aquatic Environments","Effect of Light and Solar Radiation on Aquatic Environments","Effect of Water Pressure on Living Organisms","Ecological Balance and the Role of Humans in Sustaining Aquatic Life"];
+const T2=["Components and Layers of the Atmosphere","Chemical Reactions in the Atmosphere","Physical Factors and Their Effect on the Atmosphere","The Atmosphere and the Role of Science in Its Sustainability"];
+const L=[];
+T1.forEach((t,i)=>L.push([1,t,"L","Lesson 1."+(i+1)]));
+L.push([1,"Unit 1 Comprehensive Exam","U","Unit 1 Review",[1]]);
+T2.forEach((t,i)=>L.push([2,t,"L","Lesson 2."+(i+1)]));
+L.push([2,"Unit 2 Comprehensive Exam","U","Unit 2 Review",[2]]);
+for(let n=1;n<=11;n++)L.push([3,"Full-Term Exam – Model "+n,"F","Final Exam "+n]);
+const DATES=[];for(let i=0;i<L.length;i++){const d=new Date(Date.UTC(2026,11,11+i));DATES.push(d.toISOString().slice(0,10)+"T19:00:00+02:00")}
+const KIND=i=>L[i][2]||"L",N=i=>KIND(i)==="L"?20:30,M=i=>KIND(i)==="L"?CONFIG.mins:30;
+const LB=i=>L[i][3];
+const IC=i=>KIND(i)==="U"?"📘":KIND(i)==="F"?"🏆":LB(i).split(" ")[1];
+const Q={0:[
+["The hydrosphere includes ___.",["all the water on Earth in its different forms","only the oceans","only fresh water","only the water vapour in the air"],"Oceans, rivers, lakes, ice, groundwater and vapour."],
+["The percentage of the Earth\u2019s surface covered by water is about ___.",["71%","30%","50%","95%"],"Earth is called the blue planet."],
+["The largest part of the Earth\u2019s water is found in ___.",["oceans and seas","rivers","groundwater","glaciers"],"It is salt water."],
+["Salt water represents about ___ of the Earth\u2019s water.",["97%","50%","71%","3%"],"The rest is fresh water."],
+["Fresh water represents about ___ of the Earth\u2019s water.",["3%","30%","50%","97%"],"Most of it is frozen."],
+["Most of the fresh water on Earth is found in ___.",["glaciers and ice caps","rivers","lakes","clouds"],"It is stored as ice."],
+["Which of these is a source of fresh water?",["Rivers and lakes","Oceans","Seas","Salt marshes"],"They contain very little salt."],
+["Give reason: Humans cannot use most of the water on Earth directly.",["Most of it is salty or frozen","It is polluted by plants","It is too deep to exist","It is made of gases"],"Only a small amount is available and fresh."],
+["The continuous movement of water between the hydrosphere, atmosphere and land is the ___.",["water cycle","carbon cycle","nitrogen cycle","rock cycle"],"It is driven by solar energy."],
+["The energy that drives the water cycle is ___.",["solar energy","wind only","geothermal energy only","tidal energy"],"Heat evaporates water."],
+["The change of liquid water into vapour is ___.",["evaporation","condensation","precipitation","infiltration"],"It absorbs heat."],
+["The soaking of water into the soil is called ___.",["infiltration","evaporation","runoff","condensation"],"It forms groundwater."],
+["Groundwater is stored in porous rocks called ___.",["aquifers","glaciers","deltas","dunes"],"Wells reach them."],
+["The aquatic ecosystems that have low salt content are ___ ecosystems.",["freshwater","marine","oceanic","brackish only"],"For example, rivers and lakes."],
+["Which of these is a marine ecosystem?",["The Red Sea","The River Nile","Lake Nasser","A pond"],"It has salt water."],
+["The ecosystem where fresh water of a river meets salt water of the sea is the ___.",["estuary","glacier","oasis","desert"],"The water there is brackish."],
+["The River Nile in Egypt is an example of a ___ ecosystem.",["freshwater","marine","terrestrial","desert"],"It flows from south to north."],
+["Which of these is a water body in Egypt that is salty?",["The Mediterranean Sea","Lake Nasser","The Nile","Ibrahimia Canal"],"It forms the northern border."],
+["Water is called a renewable resource because it ___.",["is constantly recycled by the water cycle","never gets polluted","is unlimited in deserts","is always fresh"],"It returns through evaporation and rain."],
+["Which of these actions helps conserve fresh water?",["Reducing waste and reusing water","Pouring waste into rivers","Overusing groundwater","Draining wetlands"],"Sustainable use protects resources."]
+],
+1:[
+["The chemical formula of water is ___.",["H₂O","HO","H₂O₂","OH"],"Two hydrogen atoms bond to one oxygen atom."],
+["The water molecule is ___ in shape.",["bent (angular)","linear","tetrahedral","triangular flat"],"The H–O–H angle is about 104.5°."],
+["The water molecule is polar because ___.",["oxygen attracts the shared electrons more strongly than hydrogen","hydrogen attracts the electrons more strongly","it has no charge","it has ionic bonds"],"Oxygen is more electronegative."],
+["The attraction between the hydrogen of one water molecule and the oxygen of another is a ___.",["hydrogen bond","ionic bond","covalent bond","metallic bond"],"It is responsible for many properties of water."],
+["Passing an electric current through water produces ___.",["hydrogen and oxygen","hydrogen peroxide only","carbon dioxide","nitrogen"],"2H₂O → 2H₂ + O₂"],
+["In the electrolysis of water, the ratio of the volume of hydrogen to oxygen is ___.",["2 : 1","1 : 2","1 : 1","3 : 1"],"Water contains two hydrogen atoms for each oxygen atom."],
+["Hydrogen is collected at the ___ electrode during electrolysis of water.",["negative (cathode)","positive (anode)","both","neither"],"H⁺ ions are attracted to the cathode."],
+["Sodium reacts with water to produce ___.",["sodium hydroxide and hydrogen","sodium oxide and oxygen","sodium chloride","sodium carbonate"],"2Na + 2H₂O → 2NaOH + H₂"],
+["When calcium oxide reacts with water, the solution formed is ___.",["basic","acidic","neutral","a gas"],"CaO + H₂O → Ca(OH)₂"],
+["Carbon dioxide dissolves in water forming ___.",["carbonic acid","carbonate","carbon monoxide","calcium hydroxide"],"CO₂ + H₂O → H₂CO₃"],
+["The reaction of sulphur dioxide with water forms ___.",["sulphurous acid","sulphuric base","sodium sulphate","sulphur"],"It contributes to acid rain."],
+["Metal oxides react with water to form ___.",["bases","acids","salts only","gases only"],"Non-metal oxides form acids."],
+["Non-metal oxides react with water to form ___.",["acids","bases","neutral solutions","metals"],"For example, CO₂ and SO₂."],
+["Pure water has a pH of ___.",["7","1","14","10"],"It is neutral."],
+["Acid rain is formed when the oxides of ___ dissolve in rain water.",["sulphur and nitrogen","sodium and calcium","carbon only","hydrogen and helium"],"Burning fuels releases them."],
+["Give reason: Acid rain harms aquatic organisms.",["It lowers the pH of the water","It increases the oxygen","It raises the temperature","It adds fresh water"],"Many organisms cannot tolerate acidic water."],
+["Water is called the universal solvent because ___.",["it dissolves many ionic and polar substances","it dissolves all substances","it dissolves only gases","it dissolves only oils"],"Its polarity allows this."],
+["Which substance dissolves in water?",["Sodium chloride","Oil","Sand","Wax"],"It is an ionic compound."],
+["Water molecules surround ions of dissolved salt. This process is called ___.",["hydration","evaporation","neutralisation","combustion"],"The polar ends attract the ions."],
+["Water can act as ___ in chemical reactions in living cells.",["a reactant and a solvent","a fuel","a catalyst only","an acid only"],"For example, in hydrolysis."]
+],
+2:[
+["The boiling point of pure water at sea level is ___.",["100°C","0°C","90°C","120°C"],"It is high because of hydrogen bonds."],
+["Water has a ___ boiling point compared with other substances of similar molecular mass.",["high","low","zero","negative"],"Hydrogen bonds need extra energy to break."],
+["The maximum density of water occurs at ___.",["4°C","0°C","100°C","25°C"],"Below 4°C water expands."],
+["Ice floats on water because it ___.",["is less dense than liquid water","is denser than water","is made of a different substance","is lighter in colour"],"Hydrogen bonds hold the molecules in an open structure."],
+["Give reason: The water at the bottom of a frozen lake stays liquid.",["Ice floats and insulates the water below it","Ice sinks","Water at the bottom has no heat","Ice conducts heat well"],"Aquatic life survives in winter."],
+["The specific heat of water is about ___.",["4180 J/kg·K","418 J/kg·K","41 J/kg·K","4 J/kg·K"],"It is high compared with most substances."],
+["Water has a ___ specific heat.",["high","low","zero","negative"],"It absorbs a lot of heat with little change in temperature."],
+["Give reason: Temperature in seas changes more slowly than on land.",["Water has a high specific heat","Water has a low specific heat","Land is wet","The sea has no energy"],"Water heats and cools slowly."],
+["The heat needed to raise the temperature of 2 kg of water by 5 °C is (c = 4180 J/kg·K) ___.",["41,800 J","20,900 J","4180 J","83,600 J"],"Q = m × c × ΔT = 2 × 4180 × 5"],
+["The relation used to calculate the quantity of heat is ___.",["Q = m × c × ΔT","Q = m ÷ c","Q = c ÷ ΔT","Q = m + c"],"m: mass, c: specific heat, ΔT: temperature change."],
+["The attraction between similar molecules of water is called ___.",["cohesion","adhesion","diffusion","evaporation"],"It causes surface tension."],
+["The attraction between water molecules and other surfaces is called ___.",["adhesion","cohesion","convection","radiation"],"For example, water sticking to glass."],
+["Some insects can walk on water because of ___.",["surface tension","low density","high temperature","buoyancy of air only"],"The surface acts like a thin film."],
+["The rise of water in narrow tubes (like plant xylem) is called ___.",["capillarity","evaporation","convection","diffusion"],"It depends on cohesion and adhesion."],
+["The large amount of heat absorbed when water evaporates is its ___.",["latent heat of vaporisation","specific heat","density","melting point"],"This cools the surface."],
+["Sweating cools the body because ___.",["evaporation of sweat absorbs heat","sweat is cold","sweat is heavy","sweat heats the skin"],"The latent heat is taken from the body."],
+["Large water bodies make coastal climates ___.",["more moderate","more extreme","hotter in winter","colder in summer"],"They store heat."],
+["The density of water is about ___.",["1000 kg/m³","100 kg/m³","10 kg/m³","1 kg/m³"],"Or 1 g/cm³."],
+["Water is a poor conductor of ___ when it is pure.",["electricity","all substances","hydrogen","sound"],"Ions are needed to conduct electricity."],
+["Water is used as a coolant in car radiators because it has a ___.",["high specific heat","low specific heat","low boiling point","high density only"],"It absorbs much heat with a small rise in temperature."]
+],
+3:[
+["A solution is a ___ mixture of a solute and a solvent.",["homogeneous","heterogeneous","suspended","colloidal"],"It has the same composition throughout."],
+["In a sugar solution, sugar is the ___.",["solute","solvent","solution","suspension"],"Water is the solvent."],
+["A solution that contains the maximum amount of solute at a given temperature is ___.",["saturated","unsaturated","dilute","colloidal"],"Extra solute stays undissolved."],
+["A solution that can still dissolve more solute is ___.",["unsaturated","saturated","supersaturated","a suspension"],"It is below the solubility limit."],
+["Solubility of most solids in water ___ as temperature increases.",["increases","decreases","stays the same","becomes zero"],"The particles move faster."],
+["Solubility of gases in water ___ as temperature increases.",["decreases","increases","stays the same","doubles"],"Warm water holds less dissolved oxygen."],
+["Give reason: Fish may die in water heated by factory waste.",["Warm water holds less dissolved oxygen","Warm water holds more oxygen","Heat produces salt","Fish prefer cold water only"],"Thermal pollution."],
+["Solubility of a gas in water increases when ___.",["pressure increases","pressure decreases","temperature increases","the water is boiled"],"For example, soft drinks."],
+["The concentration of a solution can be expressed as ___.",["mass of solute per volume of solution","colour per litre","number of lakes","time per mass"],"For example, g/L."],
+["Substances whose solutions conduct electricity are ___.",["electrolytes","non-electrolytes","insulators","non-polar"],"They contain free ions."],
+["Which of these is a non-electrolyte?",["Sugar solution","Salt solution","Hydrochloric acid","Sodium hydroxide solution"],"It does not produce ions."],
+["A sodium chloride solution conducts electricity because it contains ___.",["free ions","free electrons only","neutral molecules","atoms"],"Na⁺ and Cl⁻."],
+["A mixture in which large particles settle down on standing is a ___.",["suspension","solution","colloid","gas"],"For example, muddy water."],
+["The scattering of a light beam by colloid particles is the ___ effect.",["Tyndall","Doppler","Brownian","Faraday"],"Solutions do not show it."],
+["Which of these is a true solution?",["Salt dissolved in water","Milk","Muddy water","Fog"],"Particles are very small and transparent."],
+["The particles of a true solution can be separated by ___.",["evaporation or distillation","filtration","sieving","magnet"],"They pass through filter paper."],
+["A solution containing 20 g of salt in 200 mL of solution has a concentration of ___.",["0.1 g/mL","10 g/mL","0.01 g/mL","1 g/mL"],"20 ÷ 200 = 0.1"],
+["Diluting a solution by adding water ___ its concentration.",["decreases","increases","does not change","doubles"],"The same solute is in a larger volume."],
+["Water moves through a semi-permeable membrane from a ___ concentration to a ___ concentration of solute.",["lower, higher","higher, lower","higher, higher","lower, lower"],"This movement is called osmosis."],
+["Aquatic organisms depend on dissolved ___ for respiration.",["oxygen","nitrogen only","sugar","salt only"],"It dissolves in water from the air."]
+],
+4:[
+["Water forms about ___ of the human body mass.",["60–70%","10%","30%","95%"],"The percentage differs between organisms."],
+["Water is important to living organisms because it ___.",["acts as a solvent for chemical reactions in cells","gives them energy directly","makes them heavier only","prevents all reactions"],"Most cell reactions take place in solution."],
+["Water is a raw material in ___.",["photosynthesis","combustion of fuel","digestion of fats only","fermentation only"],"6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂"],
+["Water is a product of ___.",["aerobic respiration","photosynthesis","electrolysis","fermentation of alcohol"],"C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy"],
+["The transport of substances in the blood is possible because blood plasma is mostly ___.",["water","protein","fat","salt"],"Dissolved substances are carried in it."],
+["Water moves from the roots to the leaves of a plant through the ___.",["xylem","phloem","stomata","cuticle"],"Transpiration pulls water up."],
+["Give reason: Water helps to regulate body temperature.",["It has a high specific heat and high latent heat of vaporisation","It has a low specific heat","It does not evaporate","It conducts no heat"],"Sweating and transpiration cool organisms."],
+["Plant cells are kept firm (turgid) by ___.",["water in the vacuole","air spaces","the nucleus","starch grains"],"Turgor pressure supports soft plant parts."],
+["A plant wilts when its cells ___.",["lose water and become flaccid","absorb too much water","gain more starch","increase photosynthesis"],"Turgor pressure drops."],
+["Water is the medium in which ___.",["fertilisation of many aquatic animals takes place","all land animals breed","no reactions occur","gases are produced only"],"For example, in fish and frogs."],
+["The breakdown of large molecules by water is ___.",["hydrolysis","photosynthesis","combustion","fermentation"],"Digestion involves hydrolysis."],
+["Water acts as a lubricant in the body in ___.",["joints and the digestive tract","bones only","hair only","nails only"],"It reduces friction."],
+["Water removes waste from the body in the form of ___.",["urine and sweat","bone","muscle","blood only"],"Excretory products are dissolved in water."],
+["Loss of too much body water is called ___.",["dehydration","hydration","digestion","respiration"],"It affects the body functions."],
+["The control of water and salt balance in an organism is called ___.",["osmoregulation","photosynthesis","transpiration","respiration"],"The kidneys play a role in humans."],
+["Water vapour is lost from plant leaves through the ___.",["stomata","roots","xylem","root hairs"],"This is transpiration."],
+["Seeds must absorb water before ___.",["germination","pollination","fertilisation","fruit formation"],"Water activates enzymes in the seed."],
+["The percentage of water in a jellyfish is about ___.",["95%","10%","50%","20%"],"It lives in water and has little solid tissue."],
+["Water is the habitat of ___.",["fish, algae and aquatic plants","desert plants only","birds only","insects only"],"Aquatic ecosystems depend on it."],
+["Which of these is NOT a function of water in living organisms?",["Providing energy as a fuel","Transporting substances","Regulating temperature","Acting as a solvent"],"Water does not supply energy."]
+],
+5:[
+["Adaptations are ___ that help an organism to survive in its environment.",["structural, functional or behavioural features","diseases","mutations that kill","changes in weather"],"They evolve over generations."],
+["Fish take oxygen dissolved in water through their ___.",["gills","lungs","skin only","nostrils"],"Gills have many blood capillaries."],
+["Gill filaments are thin and richly supplied with capillaries to ___.",["increase gas exchange","produce sound","store food","increase buoyancy"],"They have a large surface area."],
+["The streamlined body of fish ___.",["reduces water resistance","increases friction","increases weight","reduces swimming"],"They move easily through water."],
+["The swim bladder in bony fish helps ___.",["control buoyancy","digestion","respiration only","reproduction"],"It fills with gas."],
+["Mucus on the body of fish ___.",["reduces friction and protects against germs","increases friction","absorbs oxygen only","makes them heavy"],"It makes the skin slippery."],
+["Freshwater fish tend to ___ water by osmosis.",["gain","lose","neither gain nor lose","boil"],"Their body fluids are saltier than the surrounding water."],
+["Freshwater fish produce ___ urine to get rid of excess water.",["large amounts of dilute","small amounts of concentrated","no","solid"],"They also absorb salts through their gills."],
+["Marine bony fish tend to ___ water by osmosis.",["lose","gain","neither gain nor lose","freeze"],"Sea water is saltier than their body fluids."],
+["Marine fish drink sea water and get rid of excess salts through their ___.",["gills","scales","fins","bones"],"Special cells in the gills remove salts."],
+["Dolphins and whales breathe air through ___.",["lungs","gills","skin","fins"],"They come to the surface to breathe."],
+["A layer of blubber in whales ___.",["insulates the body and stores food","increases friction","helps them hear","helps breathing"],"It keeps them warm in cold water."],
+["Floating leaves of the water lily have stomata on the ___ surface.",["upper","lower","both equally","no"],"The lower surface is in contact with water."],
+["Air spaces in the stems and leaves of aquatic plants ___.",["help them to float and allow gas circulation","make them sink","store water","prevent photosynthesis"],"They are called aerenchyma."],
+["Submerged aquatic plants have thin leaves to ___.",["absorb gases and light easily","store water","prevent photosynthesis","resist currents only"],"Short diffusion distance."],
+["Aquatic plants have reduced root systems because ___.",["they absorb water and minerals through their whole surface","they need no water","they live in sand","they don’t grow"],"Water is all around them."],
+["Camouflage in sea animals helps them to ___.",["hide from predators or prey","swim faster","breathe","digest food"],"Colour and shape blend with surroundings."],
+["Deep-sea fish that produce light use ___.",["bioluminescence","photosynthesis","respiration","fermentation"],"It helps to attract prey in the dark."],
+["Corals have a hard skeleton made of ___.",["calcium carbonate","sodium chloride","silica only","cellulose"],"It protects the soft polyps."],
+["Salmon migrate between sea and rivers. This is a ___ adaptation.",["behavioural","structural","genetic only","digestive"],"It is related to behaviour."]
+],
+6:[
+["The main sources of dissolved oxygen in water are ___.",["diffusion from the air and photosynthesis of aquatic plants","respiration of fish","decay of plants","volcanic activity"],"Oxygen enters the water from two sources."],
+["Dissolved oxygen is used by aquatic organisms for ___.",["respiration","photosynthesis","germination only","evaporation"],"They need it to release energy."],
+["The amount of dissolved oxygen in water ___ as the temperature rises.",["decreases","increases","stays the same","doubles"],"Gas solubility decreases with temperature."],
+["Dissolved oxygen is higher in ___ water.",["cold, turbulent","warm, still","hot, polluted","stagnant"],"Mixing with air increases oxygen."],
+["Give reason: Waterfalls and rapids increase dissolved oxygen.",["They mix the water with air","They heat the water","They remove plants","They add salt"],"Turbulence increases diffusion."],
+["Dissolved CO₂ in sea water forms carbonic acid, which ___ the pH of the water.",["lowers","raises","does not change","doubles"],"Acids lower the pH."],
+["An increase in the CO₂ in the atmosphere makes sea water ___.",["more acidic","more basic","more salty only","colder"],"This is ocean acidification."],
+["Ocean acidification harms corals and shellfish because it ___.",["dissolves calcium carbonate shells and skeletons","adds calcium","raises the oxygen","increases their size"],"Their structures weaken."],
+["Aquatic plants and algae use dissolved CO₂ for ___.",["photosynthesis","respiration only","digestion","osmosis"],"They release oxygen."],
+["Nitrogen gas is ___ for most aquatic organisms.",["not directly usable","directly used in respiration","toxic at all levels","a source of energy"],"It is fixed by nitrogen-fixing bacteria."],
+["Excess nitrates and phosphates from fertilisers cause ___ in water bodies.",["eutrophication","photosynthesis","evaporation","sedimentation only"],"They boost algal growth."],
+["During eutrophication, an algal bloom ___.",["blocks light and later reduces dissolved oxygen","increases oxygen for good","cleans the water","cools the water"],"Decomposition uses up oxygen."],
+["Low levels of dissolved oxygen in water are called ___.",["hypoxia","hydration","hydrolysis","osmosis"],"It may kill fish."],
+["Which factor does NOT increase dissolved oxygen?",["Rising temperature","Water turbulence","Photosynthesis","Low temperature"],"Warm water holds less gas."],
+["Burning fossil fuels increases the amount of ___ dissolving into oceans.",["carbon dioxide","oxygen","nitrogen","helium"],"CO₂ dissolves in sea water."],
+["Sulphur and nitrogen oxides in the air cause ___ which can lower the pH of lakes.",["acid rain","eutrophication","tides","currents"],"They dissolve in rain water."],
+["BOD (biological oxygen demand) is ___.",["the oxygen needed by microorganisms to decompose organic matter","the oxygen made by plants","the nitrogen in water","the salt in water"],"High BOD means polluted water."],
+["A pH of a healthy lake is usually ___.",["close to neutral","very acidic","very basic","zero"],"Organisms tolerate a limited range."],
+["The gas that supports the respiration of fish is ___.",["oxygen","nitrogen","carbon monoxide","methane"],"It must be dissolved in water."],
+["Thermal pollution lowers dissolved oxygen because ___.",["warmer water holds less gas","warmer water holds more gas","cold water is thicker","it adds salts"],"Gas solubility drops."]
+],
+7:[
+["The intensity of sunlight ___ as depth in water increases.",["decreases","increases","stays the same","doubles"],"Water absorbs and scatters light."],
+["The upper layer of water that receives enough light for photosynthesis is the ___ zone.",["photic (euphotic)","aphotic","abyssal","benthic"],"It extends to about 200 m in clear ocean water."],
+["The zone that receives no sunlight is the ___ zone.",["aphotic","photic","euphotic","surface"],"It lies below about 1000 m."],
+["Photosynthetic organisms in water live mainly in the ___.",["photic zone","aphotic zone","deep sea floor","abyss"],"They need light."],
+["Which colour of light is absorbed first as depth increases?",["Red","Blue","Green","Violet"],"Longer wavelengths are absorbed first."],
+["Which colour of light penetrates deepest in clear water?",["Blue","Red","Orange","Yellow"],"That is why deep water appears blue."],
+["Turbid (cloudy) water ___ the depth to which light penetrates.",["decreases","increases","does not change","doubles"],"Suspended particles scatter light."],
+["The disc used to measure water transparency is the ___ disc.",["Secchi","Petri","Newton","Faraday"],"It is lowered until it disappears."],
+["Give reason: Coral reefs are found in shallow, clear waters.",["The algae living inside corals need sunlight for photosynthesis","Corals need cold water only","Corals do not need light","Deep water has no calcium"],"Light availability limits their growth."],
+["The rate of photosynthesis in aquatic plants ___ as depth increases.",["decreases","increases","stays constant","becomes infinite"],"Less light is available."],
+["Solar radiation heats the ___ layers of a lake more than the deep layers.",["surface","bottom","middle only","deep"],"Light is absorbed near the surface."],
+["The layer in which temperature drops rapidly with depth is the ___.",["thermocline","epilimnion","hypolimnion","troposphere"],"It separates warm surface water from cold deep water."],
+["The warm upper layer of a stratified lake is the ___.",["epilimnion","hypolimnion","thermocline","benthos"],"It is well mixed and well lit."],
+["An increase in algal growth in water ___ the depth of light penetration.",["reduces","increases","does not affect","doubles"],"Algae shade the layers below."],
+["Many deep-sea animals migrate to the surface at night to feed because ___.",["it is safer from predators in the dark","they need sunlight","they photosynthesise","water is warmer at night"],"Vertical migration."],
+["Animals living in the aphotic zone depend on ___ for food.",["dead organisms sinking from above","photosynthesis","sunlight","plants"],"There is no photosynthesis there."],
+["Many deep-sea fish have ___ eyes or are blind.",["very large or reduced","small and red only","compound","solar"],"Adaptation to dark conditions."],
+["Solar radiation causes ___ of water, driving the water cycle.",["evaporation","condensation","freezing","sedimentation"],"Heat energy from the Sun."],
+["Harmful ultraviolet radiation can ___ organisms in shallow water.",["damage","strengthen","feed","cool"],"It affects DNA."],
+["The light that reaches the bottom of a lake depends on ___.",["water clarity and depth","fish colour","air pressure only","salt colour"],"Clear shallow water lets more light in."]
+],
+8:[
+["Pressure in water ___ as depth increases.",["increases","decreases","stays the same","becomes zero"],"More water lies above."],
+["The pressure of a liquid at depth h is given by ___.",["P = ρ × g × h","P = ρ ÷ g × h","P = h ÷ ρ","P = g + h"],"ρ is the density of the liquid."],
+["The pressure increases by about ___ for every 10 m of depth in water.",["1 atmosphere","10 atmospheres","0.1 atmosphere","100 atmospheres"],"Roughly 100 kPa."],
+["At a depth of 20 m in water, the total pressure is about ___.",["3 atm","2 atm","1 atm","20 atm"],"1 atm of air + 2 atm of water."],
+["At a depth of 30 m in water, the total pressure is about ___.",["4 atm","3 atm","2 atm","30 atm"],"1 + 3 = 4 atm."],
+["Give reason: The walls of dams are thicker at the bottom.",["Water pressure increases with depth","Water is heavier at the surface","Pressure decreases with depth","To store more water"],"The base must resist greater pressure."],
+["Water pressure depends on ___.",["depth and density of the liquid","shape of the container only","width of the container only","temperature only"],"The shape does not matter."],
+["Boyle’s law states that at constant temperature, the volume of a gas is ___ to its pressure.",["inversely proportional","directly proportional","equal","unrelated"],"P₁V₁ = P₂V₂"],
+["A balloon filled with 4 L of air at 1 atm is taken to a depth where the pressure is 2 atm. Its volume becomes ___.",["2 L","4 L","8 L","1 L"],"4 × 1 = V × 2"],
+["A gas bubble rising from the depths to the surface ___.",["expands","shrinks","stays the same","disappears at once"],"The pressure decreases."],
+["Fish with swim bladders must adjust the gas in them when changing depth because ___.",["gas volume changes with pressure","the water becomes colder","light changes","salt changes"],"Boyle’s law."],
+["Divers must ascend slowly to avoid ___.",["decompression sickness","sea sickness","hearing light","lack of light"],"Dissolved nitrogen forms bubbles in the blood."],
+["Decompression sickness is caused by ___.",["nitrogen bubbles forming in the blood and tissues","too much oxygen","cold water","darkness"],"Quick pressure drop."],
+["Pain in the ears during diving is caused by ___.",["pressure difference across the eardrum","low temperature","low light","salt"],"It can be relieved by equalising pressure."],
+["Deep-sea organisms are adapted to high pressure by ___.",["having no gas-filled spaces and flexible bodies","having thick shells and air bladders","having large lungs","living at the surface"],"Gas spaces would be crushed."],
+["Whales dive to great depths without damage because their ___.",["lungs can collapse safely and they store oxygen in the blood and muscles","lungs expand","bodies are rigid","gills work faster"],"Adaptations for deep diving."],
+["A submarine’s hull must be very strong because of ___.",["high water pressure at depth","low temperature","lack of light","salt"],"Pressure acts on all sides."],
+["The SI unit of pressure is the ___.",["pascal","newton","joule","watt"],"1 Pa = 1 N/m²"],
+["Pressure in a liquid acts ___.",["in all directions","downward only","upward only","sideways only"],"This is Pascal’s principle."],
+["A fish moved quickly from deep water to the surface may suffer because ___.",["the gas in its swim bladder expands","it gets more light","it gets warmer","it gets more salt"],"Pressure drops suddenly."]
+],
+9:[
+["Ecological balance is the state in which ___.",["living organisms and their environment are in a stable relationship","one species dominates","there are no predators","the number of species is zero"],"Populations stay fairly constant."],
+["Which of these maintains the balance in an aquatic ecosystem?",["Food chains and the recycling of matter","Removal of all predators","Dumping of waste","Overfishing"],"Each organism has a role."],
+["The producers in aquatic ecosystems are mainly ___.",["phytoplankton and aquatic plants","fish","crabs","bacteria only"],"They make food by photosynthesis."],
+["Overfishing ___ the balance of the aquatic ecosystem.",["disturbs","improves","does not affect","keeps"],"It reduces fish populations."],
+["Which of these is a human activity that pollutes water?",["Dumping sewage and industrial waste","Planting trees","Recycling water","Treating wastewater"],"Pollutants harm organisms."],
+["An oil spill harms marine life because it ___.",["forms a layer that blocks oxygen and light","adds oxygen","cools the water","feeds the fish"],"It also coats the bodies of animals."],
+["Fertilisers washed into lakes cause ___.",["eutrophication","water treatment","cooling","purification"],"Excess nutrients cause algal blooms."],
+["Plastic waste in the sea is harmful because ___.",["animals may swallow it or get trapped","it adds oxygen","it dissolves","it feeds corals"],"It does not decompose easily."],
+["Dams on rivers can affect aquatic ecosystems by ___.",["changing water flow and sediment transport","increasing biodiversity always","removing all organisms","adding oxygen"],"Habitats change."],
+["The accumulation of toxic substances in living things along a food chain is ___.",["biomagnification","photosynthesis","eutrophication","decomposition"],"Top consumers have the highest concentration."],
+["Give reason: Top predators are most affected by toxic substances such as mercury.",["The poisons become more concentrated at each level of the food chain","They drink more water","They have no kidneys","They live in deep water only"],"Biomagnification."],
+["Coral bleaching is caused mainly by ___.",["rising water temperature","low light","high oxygen","too many fish"],"The corals expel their algae."],
+["An example of a protected marine area in Egypt is ___.",["Ras Mohamed","Cairo Citadel","Giza Plateau","Aswan High Dam"],"It protects coral reefs and marine life."],
+["Which action helps to sustain aquatic life?",["Treating wastewater before releasing it","Dumping waste in rivers","Using explosives in fishing","Draining wetlands"],"It reduces pollution."],
+["Using fishing nets with large holes helps to ___.",["let young fish escape and keep populations","catch more fish","damage the sea bed","pollute water"],"Sustainable fishing."],
+["Introducing a non-native species into a lake may ___.",["harm native species","always help the ecosystem","increase oxygen only","clean the water"],"Invasive species compete with natives."],
+["Global warming affects aquatic ecosystems by ___.",["raising water temperature and sea level","making water colder","adding oxygen","removing salt"],"It also causes ocean acidification."],
+["Biodiversity in an ecosystem means ___.",["the variety of living species in it","the number of rocks in it","the size of the water body","the amount of salt"],"A diverse ecosystem is more stable."],
+["Sustainable use of water resources means ___.",["using them in a way that meets present needs without harming future generations","using them as fast as possible","stopping all use","polluting them"],"It is the aim of sustainable development."],
+["Which of these is a role of individuals in protecting aquatic ecosystems?",["Reducing water waste and avoiding littering","Throwing litter in rivers","Pouring chemicals in the sink","Cutting mangroves"],"Everyone has a role."]
+],
+11:[
+["The most abundant gas in the atmosphere is ___.",["nitrogen","oxygen","carbon dioxide","argon"],"It makes up about 78%."],
+["The percentage of oxygen in the atmosphere is about ___.",["21%","78%","1%","50%"],"It supports respiration and combustion."],
+["The third most abundant gas in dry air is ___.",["argon","carbon dioxide","neon","hydrogen"],"It makes up about 0.93%."],
+["The amount of carbon dioxide in air is about ___.",["0.04%","4%","14%","40%"],"A small but important amount."],
+["The gas whose percentage in air changes the most from place to place is ___.",["water vapour","nitrogen","argon","oxygen"],"It depends on temperature and location."],
+["The lowest layer of the atmosphere is the ___.",["troposphere","stratosphere","mesosphere","thermosphere"],"It contains most of the air and the weather."],
+["Weather phenomena such as clouds and rain occur in the ___.",["troposphere","stratosphere","mesosphere","exosphere"],"It contains most of the water vapour."],
+["In the troposphere, the temperature ___ with altitude.",["decreases","increases","stays the same","doubles"],"Air is heated from the ground."],
+["The layer that contains the ozone layer is the ___.",["stratosphere","troposphere","mesosphere","thermosphere"],"It lies between about 12 and 50 km."],
+["In the stratosphere, the temperature ___ with altitude.",["increases","decreases","stays constant","falls to zero"],"Ozone absorbs ultraviolet radiation."],
+["Give reason: The ozone layer is important to life on Earth.",["It absorbs harmful ultraviolet radiation from the Sun","It produces oxygen","It makes rain","It stores carbon dioxide"],"UV can damage living cells."],
+["Most meteors burn up in the ___.",["mesosphere","troposphere","stratosphere","exosphere"],"Friction with air heats them."],
+["The coldest layer of the atmosphere is the ___.",["mesosphere","thermosphere","stratosphere","troposphere"],"It reaches about −90°C."],
+["The aurora (polar lights) occurs in the ___.",["thermosphere","troposphere","stratosphere","mesosphere"],"Charged particles collide with gases."],
+["The ionosphere helps in ___.",["reflecting radio waves","making rain","absorbing UV","producing oxygen"],"It contains charged particles."],
+["The outermost layer of the atmosphere is the ___.",["exosphere","thermosphere","mesosphere","stratosphere"],"It merges with space."],
+["The correct order of the layers from Earth’s surface upward is ___.",["troposphere, stratosphere, mesosphere, thermosphere, exosphere","stratosphere, troposphere, mesosphere, thermosphere","troposphere, mesosphere, stratosphere, exosphere","exosphere, thermosphere, mesosphere, troposphere"],"Remember by altitude."],
+["Atmospheric pressure ___ with increasing altitude.",["decreases","increases","does not change","doubles"],"There is less air above."],
+["Mountain climbers need oxygen cylinders because at high altitudes the air ___.",["has lower pressure and less oxygen per breath","has more nitrogen","is warmer","is denser"],"Air becomes thinner."],
+["The atmosphere protects the Earth from ___.",["meteors and harmful radiation","gravity","all sunlight","magnetism"],"It also keeps the Earth warm."]
+],
+12:[
+["Ozone is formed from ___.",["oxygen","nitrogen","carbon dioxide","hydrogen"],"Its formula is O₃."],
+["Ultraviolet radiation splits oxygen molecules into ___.",["oxygen atoms","ozone molecules","nitrogen atoms","water"],"O₂ → 2O"],
+["An oxygen atom combines with an oxygen molecule to form ___.",["ozone","water","carbon dioxide","nitrogen oxide"],"O + O₂ → O₃"],
+["The ozone layer is damaged by ___.",["chlorofluorocarbons (CFCs)","nitrogen","oxygen","argon"],"They release chlorine atoms."],
+["CFCs were used in ___.",["refrigerators and aerosol sprays","fertilisers","batteries","food"],"They are now banned or restricted."],
+["A chlorine atom can destroy ___ ozone molecules.",["many thousands of","one","two","no"],"It acts like a catalyst."],
+["The international agreement to reduce ozone-depleting substances is the ___.",["Montreal Protocol","Kyoto Treaty only","Geneva Convention","Paris Treaty only"],"It has helped the ozone layer to recover."],
+["Lightning converts nitrogen and oxygen into ___.",["nitrogen monoxide","ozone","carbon dioxide","water"],"N₂ + O₂ → 2NO"],
+["Nitrogen monoxide reacts with oxygen forming ___.",["nitrogen dioxide","nitrogen","ozone","water"],"2NO + O₂ → 2NO₂"],
+["Nitrogen dioxide dissolves in rain water forming ___.",["nitric acid","sulphuric acid","carbonic acid only","ammonia"],"It contributes to acid rain."],
+["Sulphur dioxide is released mainly by ___.",["burning fuels containing sulphur","photosynthesis","respiration","evaporation"],"S + O₂ → SO₂"],
+["Sulphur dioxide is oxidised in the air to ___.",["sulphur trioxide","sulphur","sulphide","hydrogen sulphide"],"2SO₂ + O₂ → 2SO₃"],
+["Sulphur trioxide dissolves in water forming ___.",["sulphuric acid","sulphurous base","sodium sulphate","hydrogen"],"SO₃ + H₂O → H₂SO₄"],
+["Acid rain has a pH ___ 5.6.",["lower than","higher than","equal to","unrelated to"],"Normal rain is slightly acidic."],
+["Acid rain ___ marble buildings and statues.",["corrodes","strengthens","cleans","colours"],"The acid reacts with calcium carbonate."],
+["Carbon monoxide is formed by ___.",["incomplete combustion of fuels","photosynthesis","complete combustion","evaporation"],"It is a poisonous gas."],
+["Give reason: Carbon monoxide is dangerous.",["It binds to haemoglobin and prevents oxygen transport","It is acidic","It is very hot","It destroys ozone"],"It reduces the oxygen reaching tissues."],
+["Greenhouse gases include ___.",["carbon dioxide and methane","nitrogen and oxygen","argon and neon","helium and hydrogen"],"They trap heat."],
+["Photochemical smog is formed when sunlight reacts with ___.",["nitrogen oxides and hydrocarbons","oxygen and nitrogen","water and CO₂","argon and helium"],"It irritates the eyes and lungs."],
+["Ozone near the ground is considered ___.",["a pollutant","a useful layer","a food","a fuel"],"Stratospheric ozone is protective; ground-level ozone is harmful."]
+],
+13:[
+["The atmospheric pressure is measured by a ___.",["barometer","thermometer","anemometer","hygrometer"],"Its unit is the pascal or the atmosphere."],
+["Wind blows from areas of ___ pressure to areas of ___ pressure.",["high, low","low, high","high, high","low, low"],"Air moves to balance pressure."],
+["The greenhouse effect is the ___.",["trapping of heat in the atmosphere by certain gases","cooling of the Earth","destruction of ozone","formation of rain"],"It keeps the Earth warm enough for life."],
+["The enhanced greenhouse effect leads to ___.",["global warming","global cooling","no change","less rain everywhere"],"More heat is trapped."],
+["Which gas is a major cause of the enhanced greenhouse effect?",["Carbon dioxide","Argon","Oxygen","Nitrogen"],"It comes from burning fossil fuels."],
+["Heat from the Sun reaches the Earth by ___.",["radiation","conduction","convection","evaporation"],"It travels through space."],
+["The movement of warm air upward and cool air downward is ___.",["convection","radiation","conduction","diffusion"],"It forms convection currents and winds."],
+["During the day, the land heats faster than the sea. The sea breeze therefore blows from the ___.",["sea to the land","land to the sea","north to the south only","sky to the sea"],"Cool air replaces rising warm air over the land."],
+["At night, the land cools faster than the sea, so the breeze blows from the ___.",["land to the sea","sea to the land","sea to the sky","land to the land"],"The air over the sea is warmer."],
+["Relative humidity is the ___.",["amount of water vapour in the air compared with the maximum it can hold","total mass of air","temperature of the air","pressure of the air"],"It is expressed as a percentage."],
+["Humidity is measured by a ___.",["hygrometer","barometer","anemometer","thermometer"],"It shows the moisture in the air."],
+["The temperature at which air becomes saturated and dew forms is the ___.",["dew point","boiling point","melting point","freezing point"],"Condensation starts there."],
+["Warm air can hold ___ water vapour than cold air.",["more","less","the same","no"],"That is why cooling causes condensation."],
+["Clouds form when rising air ___.",["cools and water vapour condenses","warms and water evaporates","loses all water","sinks"],"Condensation around dust particles."],
+["Surfaces that are light in colour ___ more solar radiation.",["reflect","absorb","produce","store"],"For example, snow and ice."],
+["Dark surfaces ___ more solar radiation.",["absorb","reflect","destroy","block"],"They become hotter."],
+["Weather differs from climate because climate is ___.",["the average weather over a long period","the weather in one day","the temperature at noon","the wind speed"],"Usually 30 years or more."],
+["The seasons are caused by the ___.",["tilt of the Earth’s axis","distance of the Earth from the Moon","speed of the wind","size of the oceans"],"The tilt changes the angle of sunlight."],
+["Air pressure at sea level is about ___.",["101,325 Pa (1 atm)","10 Pa","1000 atm","0 Pa"],"Standard atmospheric pressure."],
+["Cold, dense air tends to produce a ___ pressure area.",["high","low","zero","negative"],"The air sinks."]
+],
+14:[
+["Which of these is used to monitor the atmosphere?",["Weather satellites and stations","Compasses","Telescopes only","Microscopes only"],"They collect data on temperature, pressure and gases."],
+["Burning fossil fuels releases large amounts of ___.",["carbon dioxide","oxygen","helium","hydrogen only"],"It increases global warming."],
+["Which energy source does NOT release carbon dioxide while producing electricity?",["Solar energy","Coal","Natural gas","Petrol"],"It is a clean, renewable source."],
+["Wind energy is a ___ source of energy.",["renewable","non-renewable","fossil","nuclear"],"It does not run out."],
+["Catalytic converters in cars ___.",["change harmful exhaust gases into less harmful ones","increase pollution","produce ozone","burn more fuel"],"For example, CO → CO₂."],
+["Which gas do catalytic converters help to reduce?",["Carbon monoxide","Nitrogen","Oxygen","Argon"],"They convert it to carbon dioxide."],
+["Replacing CFCs with other chemicals helps to ___.",["protect the ozone layer","increase UV","increase smog","produce acid rain"],"CFCs destroy ozone."],
+["Planting trees helps to reduce carbon dioxide because trees ___.",["absorb it during photosynthesis","release it","produce it","store oxygen only"],"Forests are carbon sinks."],
+["Scrubbers in factory chimneys remove ___.",["sulphur dioxide","oxygen","nitrogen","argon"],"They reduce acid rain."],
+["Using public transport and cycling ___.",["reduces air pollution","increases pollution","has no effect","destroys ozone"],"Fewer vehicles burn fuel."],
+["The air quality index shows ___.",["how clean or polluted the air is","the temperature","the wind speed only","the pressure"],"It warns people about pollution."],
+["Carbon capture and storage aims to ___.",["collect CO₂ before it reaches the atmosphere","produce more CO₂","destroy ozone","burn coal"],"It stores it underground."],
+["Science helps to sustain the atmosphere by ___.",["developing clean technologies and monitoring pollution","increasing fuel use","stopping research","ignoring pollution"],"Knowledge leads to solutions."],
+["Energy-saving lamps reduce pollution because they ___.",["use less electricity","use more electricity","burn fuel","produce CO₂"],"Less fuel is burned in power stations."],
+["Recycling materials helps to protect the atmosphere because ___.",["manufacturing from raw materials uses more energy","it burns more fuel","it releases CFCs","it increases waste"],"Less energy means fewer emissions."],
+["Which of these is a sustainable action?",["Using solar panels","Burning waste in the open","Cutting forests","Leaving engines running"],"It reduces pollution."],
+["Reducing greenhouse gas emissions helps to ___.",["slow global warming","increase global warming","destroy ozone","increase acid rain"],"This is a global aim."],
+["An international effort to limit climate change is the ___.",["Paris Agreement","Montreal Protocol only","Geneva Convention","Nile Agreement"],"Countries commit to reducing emissions."],
+["Hydrogen can be used as a clean fuel because burning it produces ___.",["water","carbon dioxide","sulphur dioxide","smoke"],"2H₂ + O₂ → 2H₂O"],
+["The best way to protect the atmosphere is ___.",["cooperation between governments, scientists and individuals","ignoring pollution","burning more fuel","cutting trees"],"It needs everyone’s effort."]
+]};
+L.forEach((l,i)=>{const k=KIND(i);if(k==="L")return;const p=L.flatMap((m,j)=>KIND(j)==="L"&&Q[j]&&(k==="F"||(l[4]||[l[0]]).includes(m[0]))?Q[j]:[]);if(p.length)Q[i]=p});
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const openAt=i=>new Date(DATES[i]).getTime();
+function show(v){["hub","exam","cert"].forEach(x=>$(x).classList.toggle("hide",x!==v));scrollTo(0,0)}
+function hub(){let h="",now=Date.now(),last=-1;L.forEach((l,i)=>{if(now>=openAt(i))last=i});
+L.forEach((l,i)=>{if(i===0||L[i-1][0]!==l[0])h+=`<div class="ch">${l[0]===5?"🏁":"Unit "+l[0]+" •"} ${CH[l[0]-1]}</div>`;
+const open=now>=openAt(i),d=new Date(openAt(i)),ready=!!Q[i];
+let tag=!open?"🔒 "+d.toLocaleDateString("en-GB",{day:"numeric",month:"short"}):!ready?"Soon":i===last?"NEW ⭐":"Open";
+h+=`<div class="card ls ${open&&ready?"":"lock"}" ${open&&ready?`role="button" onclick="intro(${i})" style="cursor:pointer"`:""}><span class="n">${IC(i)}</span><span><b>${esc(l[1])}</b><small>${ready?N(i)+" questions • "+M(i)+" min":"Questions coming soon"}</small></span><span class="tag ${i===last?"new":""}">${tag}</span></div>`});
+$("hub").innerHTML=h;show("hub")}
+let SND=st.get("snd",1),AC;
+function beep(f,d,t,v,dl){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+(dl||0);o.type=t||"sine";o.frequency.value=f;g.gain.setValueAtTime(v||.15,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const fx={ok(){beep(660,.12);beep(880,.2,"sine",.15,.1)},bad(){beep(190,.3,"sawtooth",.08)},win(){[523,659,784,1047].forEach((f,i)=>beep(f,.28,"triangle",.16,i*.14))},tick(){beep(1000,.05,"square",.04)}};
+let X;
+function intro(i){const used=st.get("att"+i,0);$("exam").innerHTML=`<div class="card"><div class="ch" style="margin:0">${LB(i)}</div><h2 style="margin:4px 0">${esc(L[i][1])}</h2>
+<p>✅ ${N(i)} MCQ • ⏱️ ${M(i)} minutes • 🔒 answer locks once chosen • 🔁 ${CONFIG.maxAttempts-used} of ${CONFIG.maxAttempts} attempts left</p>
+${used>=CONFIG.maxAttempts?`<p><b>You’ve used all your attempts. Great effort! 💪</b></p>`:`<label><b>Your full name</b><input id="nm" value="${esc(st.get("name",""))}" placeholder="e.g. Malak Ahmed Ali"></label><button class="full" onclick="go(${i})">Start Exam 🚀</button>`}
+<p><button class="btn alt full" onclick="hub()">← Back to lessons</button></p></div>`;show("exam")}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function go(i){const n=$("nm").value.trim();if(n.split(/\s+/).length<2){$("nm").focus();$("nm").placeholder="Please write your full name";$("nm").style.borderColor="var(--bad)";return}
+st.set("name",n);st.set("att"+i,st.get("att"+i,0)+1);
+X={i,n,q:shuf(Q[i]).slice(0,N(i)).map(q=>({t:q[0],c:q[1][0],o:shuf(q[1]),e:q[2],a:null})),k:0,s:0,t0:Date.now(),left:M(i)*60};
+X.tm=setInterval(()=>{X.left--;const el=$("tm");if(el){el.textContent=fmt(X.left);el.classList.toggle("warn",X.left<=120)}if(X.left<=10&&X.left>0)fx.tick();if(X.left<=0)finish()},1000);q()}
+const fmt=s=>String(Math.max(0,s)/60|0).padStart(2,"0")+":"+String(Math.max(0,s)%60).padStart(2,"0");
+function q(){const c=X.q[X.k];$("exam").innerHTML=`<div class="bar"><span>Q ${X.k+1} / ${X.q.length}</span><span id="tm" class="timer">${fmt(X.left)}</span></div>
+<div class="card"><h3 style="margin-top:0">${esc(c.t)}</h3>${c.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}<div id="fb"></div>
+<button id="nx" class="full hide" onclick="next()">${X.k<X.q.length-1?"Next ➜":"Finish 🏁"}</button></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.j))}
+function pick(j){const c=X.q[X.k];if(c.a!==null)return;c.a=c.o[j];const good=c.a===c.c;good?fx.ok():fx.bad();if(good)X.s++;
+document.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;if(c.o[k]===c.c)b.classList.add("ok");else if(k===j)b.classList.add("bad")});
+$("fb").innerHTML=`<p class="exp"><b>${good?"Excellent! 🌟":"Not quite 💡"}</b> ${esc(c.e)}</p>`;$("nx").classList.remove("hide")}
+function next(){if(X.k<X.q.length-1){X.k++;q()}else finish()}
+function finish(){clearInterval(X.tm);setTimeout(()=>X.s/X.q.length>=.75?fx.win():fx.ok(),250);const tot=X.q.length,p=Math.round(X.s/tot*100),tt=fmt(Math.round((Date.now()-X.t0)/1000)),att=st.get("att"+X.i,1);
+const g=p>=90?"Excellent 🏆":p>=75?"Very Good 🌟":p>=50?"Good 👍":"Keep trying 💪";
+const msg=`🔬 Secondary 1 Science – ${LB(X.i)}: ${L[X.i][1]}\n👤 ${X.n}\n✅ Score: ${X.s}/${tot} (${p}%) – ${g.replace(/ \S+$/,"")}\n⏱️ Time: ${tt}\n🔁 Attempt ${att}/${CONFIG.maxAttempts}`;
+$("exam").innerHTML=`<div class="card" style="text-align:center"><div>Well done, ${esc(X.n.split(" ")[0])}!</div><p class="big">${X.s}/${tot}</p><b>${p}% • ${g}</b><p>⏱️ ${tt} • Attempt ${att}/${CONFIG.maxAttempts}</p>
+<a class="btn wa full" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(msg)}">📲 Send my result to the teacher</a>
+<p><button class="btn alt full" onclick="hub()">← Back to lessons</button></p></div>`}
+function cert(){$("cert").innerHTML=`<div class="card"><h3 style="margin-top:0">🎓 Certificate maker</h3>
+<label>Student name<input id="cn" placeholder="Top student’s full name"></label>
+<label>Lesson<select id="cl">${L.map((l,i)=>`<option value="${i}">${LB(i)} – ${esc(l[1])}</option>`).join("")}</select></label>
+<label>Score<input id="cs" placeholder="e.g. 15/15"></label><button class="full" onclick="drawCert()">Create certificate ✨</button></div><div id="cv"></div>
+<p><a class="btn alt full" href="#">← Back to lessons</a></p>`;show("cert")}
+function drawCert(){const i=+$("cl").value;$("cv").innerHTML=`<div class="cert"><div class="cf">🎈🎉✨🎊🌟</div><div class="seal">🏆<small>${KIND(i)==="F"?"CHAMPION":"TOP 1"}</small></div><div class="ct">${KIND(i)==="F"?"Marathon Champion":"Certificate of Excellence"}</div><div class="cs">Proudly presented to</div><div class="nm">${esc($("cn").value||"Student Name")}</div>
+<p>for achieving the <b>TOP SCORE (${esc($("cs").value||"—")})</b><br>in <b>Secondary 1 Science • ${LB(i)}: ${esc(L[i][1])}</b></p><p>🌟 Keep shining — the future is yours! 🌟</p>
+<div class="sg"><img src="${document.querySelector(".hero img").src}" alt="Teacher"><div><b>${esc(CONFIG.teacher)}</b><br>📞 0${CONFIG.phone.slice(2)}</div></div><div class="cd">${new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})} • Code: S1-${i+1}-${Date.now().toString(36).toUpperCase().slice(-5)}</div></div><p style="text-align:center;color:var(--mute)">📸 Take a screenshot and share it in the group!</p>`}
+function route(){location.hash==="#certificate"?cert():hub()}
+addEventListener("hashchange",route);route();$("sb").textContent=SND?"🔊 Sound on":"🔇 Sound off";
+</script>
+</body>
+</html>
