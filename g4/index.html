@@ -707,17 +707,25 @@ async function drawCertCanvas(o){
  let sub="in "+SUBJ+" Science  \u2022  "+o.lbl+(o.title?": "+o.title:"");let f2=38;x.font=f2+"px "+TXT;while(x.measureText(sub).width>1380&&f2>24){f2-=2;x.font=f2+"px "+TXT}
  T(sub,W/2,786,f2+"px "+TXT,"#3b2f12");
  T("\u2605  Keep shining \u2014 the future is yours!  \u2605",W/2,846,"italic 36px "+TXT,"#be185d");
- // footer: teacher
- const im=document.querySelector(".hero img"),px0=330,py0=962;
- x.save();x.beginPath();x.arc(px0,py0,78,0,7);x.clip();if(im&&im.complete&&im.naturalWidth){try{x.drawImage(im,px0-78,py0-78,156,156)}catch(e){x.fillStyle="#e8d9a8";x.fillRect(px0-78,py0-78,156,156)}}else{x.fillStyle="#e8d9a8";x.fillRect(px0-78,py0-78,156,156)}x.restore();
- x.lineWidth=9;x.strokeStyle=G(px0-80,py0-80,px0+80,py0+80,["#f8e08e","#a16207","#f8e08e"]);x.beginPath();x.arc(px0,py0,82,0,7);x.stroke();
- T(o.teacher||"Science Teacher",px0+106,py0-6,"700 36px "+TXT,"#3b2f12","left");
- T(o.phone||"",px0+106,py0+40,"30px "+TXT,"#7a5a1a","left");
- x.strokeStyle="#c8962e";x.lineWidth=2;x.beginPath();x.moveTo(px0+106,py0+62);x.lineTo(px0+400,py0+62);x.stroke();T("Teacher",px0+106,py0+96,"italic 26px "+TXT,"#a16207","left");
+ // footer: teacher medallion with the name written around the photo
+ const im=document.querySelector(".hero img"),mx=262,my=985,TN="Mr. Ahmed Hussain";
+ x.save();x.shadowColor="rgba(120,80,0,.4)";x.shadowBlur=16;x.fillStyle=G(mx-116,my-116,mx+116,my+116,["#fff6c8","#f0b429","#fff3b0","#a16207"]);x.beginPath();x.arc(mx,my,116,0,7);x.fill();x.restore();
+ x.strokeStyle="#7a4b05";x.lineWidth=3;x.beginPath();x.arc(mx,my,116,0,7);x.stroke();x.beginPath();x.arc(mx,my,86,0,7);x.stroke();
+ const arc=(t,r,bottom)=>{x.save();x.font="700 17px "+SER;x.fillStyle="#4a2f00";x.textAlign="center";const ch=[...t],ws=ch.map(q=>x.measureText(q).width+3),tot=ws.reduce((p,q)=>p+q,0);let cum=0;
+  ch.forEach((q,i)=>{const ar=(cum+ws[i]/2)/r-tot/r/2;cum+=ws[i];x.save();x.translate(mx,my);if(bottom){x.rotate(-ar);x.translate(0,r)}else{x.rotate(ar);x.translate(0,-r)}x.fillText(q,0,0);x.restore()});x.restore()};
+ arc(TN.toUpperCase(),97,false);arc("\u2726 SCIENCE TEACHER \u2726",106,true);
+ x.save();x.beginPath();x.arc(mx,my,82,0,7);x.clip();if(im&&im.complete&&im.naturalWidth){try{x.drawImage(im,mx-82,my-82,164,164)}catch(e){x.fillStyle="#e8d9a8";x.fillRect(mx-82,my-82,164,164)}}else{x.fillStyle="#e8d9a8";x.fillRect(mx-82,my-82,164,164)}x.restore();
+ x.lineWidth=5;x.strokeStyle="#fff8dc";x.beginPath();x.arc(mx,my,83,0,7);x.stroke();
+ // handwritten signature with a flourish
+ let fz=74;x.font=fz+"px "+SCR;while(x.measureText(TN).width>290&&fz>26){fz-=4;x.font=fz+"px "+SCR}
+ T(TN,420,my-6,fz+"px "+SCR,G(420,0,720,0,["#6d28d9","#be185d","#d97706"]),"left");
+ x.strokeStyle=G(420,0,730,0,["#d97706","#be185d","#6d28d9"]);x.lineWidth=4;x.lineCap="round";x.beginPath();x.moveTo(420,my+22);x.bezierCurveTo(490,my+4,550,my+46,620,my+20);x.bezierCurveTo(660,my+8,700,my+26,730,my+14);x.stroke();
+ T("Teacher\u2019s signature",420,my+62,"italic 26px "+TXT,"#a16207","left");
+ T(o.phone||"",420,my+100,"700 28px "+TXT,"#3b2f12","left");
  // footer: date + code
- T("Date: "+(o.date||""),W-330,py0-6,"700 32px "+TXT,"#3b2f12","right");
- T("Verification code: "+(o.code||""),W-330,py0+40,"28px "+TXT,"#7a5a1a","right");
- T("\u2714 Official Science Marathon certificate",W-330,py0+90,"italic 24px "+TXT,"#a16207","right");
+ T("Date: "+(o.date||""),W-240,my-14,"700 32px "+TXT,"#3b2f12","right");
+ T("Verification code: "+(o.code||""),W-240,my+30,"28px "+TXT,"#7a5a1a","right");
+ T("\u2714 Official certificate",W-240,my+76,"italic 24px "+TXT,"#a16207","right");
  // seal
  x.save();x.translate(W/2,950);
  x.fillStyle="#c026d3";x.beginPath();x.moveTo(-52,64);x.lineTo(-100,170);x.lineTo(-66,150);x.lineTo(-44,178);x.lineTo(-12,72);x.fill();
