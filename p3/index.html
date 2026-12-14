@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prep 3 Science Marathon – Term 1</title>
 <meta name="claude:search" content="A science exam marathon hub for Prep 3 (Middle 3) students following the Term 1 curriculum, ending with a comprehensive final exam. Each lesson’s interactive multiple-choice exam unlocks on schedule, with a timer, instant feedback, limited attempts and a button to send results on WhatsApp. Includes a teacher certificate maker for the top student. Bright, playful card layout.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&family=Allura&display=swap">
 <style>
 :root{--bg:#fff8ec;--card:#fff;--ink:#1e293b;--mute:#64748b;--line:#e2e8f0;--pri:#0d9488;--pri2:#0891b2;--ok:#16a34a;--bad:#dc2626;--gold:#d97706;--soft:#f0fdfa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--ink:#f1f5f9;--mute:#94a3b8;--line:#334155;--soft:#134e4a;color-scheme:dark}}
@@ -330,83 +330,84 @@ const CODEP=SUBJ.replace(/[^A-Za-z0-9]/g,"").toUpperCase();
 const lblOf=i=>typeof LB==="function"?LB(i):"Lesson "+(i+1);
 const kindOf=i=>typeof KIND==="function"?KIND(i):"L";
 async function drawCertCanvas(o){
- try{await Promise.all([document.fonts.load('700 60px Cinzel'),document.fonts.load('80px "Great Vibes"')])}catch(e){}
+ try{await Promise.all([document.fonts.load('700 60px Cinzel'),document.fonts.load('80px "Great Vibes"'),document.fonts.load('80px "Allura"')])}catch(e){}
  const W=1754,H=1240,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
  const G=(a,b,c1,d,st)=>{const g=x.createLinearGradient(a,b,c1,d);st.forEach((s,i)=>g.addColorStop(i/(st.length-1),s));return g};
- const SER='Cinzel,Georgia,"Times New Roman",serif',SCR='"Great Vibes","Brush Script MT","Segoe Script",cursive',TXT='Georgia,"Times New Roman",serif';
+ const SER='Cinzel,Georgia,"Times New Roman",serif',SCR='"Great Vibes","Brush Script MT","Segoe Script",cursive',SIG='"Allura","Pinyon Script","Mrs Saint Delafield","Brush Script MT","Segoe Script",cursive',TXT='Georgia,"Times New Roman",serif';
+ const NAVY="#0b1f4b",GL="#f3d98b",GOLD=["#5c3a03","#a16207","#d4a017","#a16207","#5c3a03"];
  const T=(t,xx,yy,f,fill,al,ls)=>{x.font=f;x.fillStyle=fill;x.textAlign=al||"center";try{x.letterSpacing=ls||"0px"}catch(e){}x.fillText(t,xx,yy);try{x.letterSpacing="0px"}catch(e){}};
- // background
- x.fillStyle=G(0,0,W,H,["#fffefa","#fff4d6","#fffefa"]);x.fillRect(0,0,W,H);
- x.save();x.globalAlpha=.08;x.strokeStyle="#b8860b";x.lineWidth=1.3;for(let r=30;r<760;r+=13){x.beginPath();x.ellipse(W/2,H/2,r*1.7,r,0,0,7);x.stroke()}x.restore();
- const rg=x.createRadialGradient(W/2,H/2,150,W/2,H/2,900);rg.addColorStop(0,"rgba(255,255,255,.9)");rg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
- // ===== lab-equipment frame =====
- const PAL=["#22c55e","#ec4899","#06b6d4","#f59e0b","#8b5cf6","#ef4444"],INK="#0f4c5c";
- const band=()=>{x.beginPath();x.rect(48,48,W-96,H-96);x.rect(118,118,W-236,H-236)};
- band();x.fillStyle=G(0,0,W,H,["#fff1c9","#ffe3ef","#dff6ff","#e4fbe6"]);x.fill("evenodd");
- x.save();band();x.clip("evenodd");x.strokeStyle="rgba(15,76,92,.10)";x.lineWidth=1.2;for(let g=48;g<W;g+=26){x.beginPath();x.moveTo(g,48);x.lineTo(g,H-48);x.stroke()}for(let g=48;g<H;g+=26){x.beginPath();x.moveTo(48,g);x.lineTo(W-48,g);x.stroke()}x.restore();
+ // darker parchment
+ x.fillStyle=G(0,0,W,H,["#f2e3ba","#e9d6a1","#f2e3ba"]);x.fillRect(0,0,W,H);
+ x.save();x.globalAlpha=.10;x.strokeStyle="#8a5a0b";x.lineWidth=1.3;for(let r=30;r<760;r+=13){x.beginPath();x.ellipse(W/2,H/2,r*1.7,r,0,0,7);x.stroke()}x.restore();
+ const rg=x.createRadialGradient(W/2,H/2,150,W/2,H/2,900);rg.addColorStop(0,"rgba(255,249,230,.65)");rg.addColorStop(1,"rgba(255,249,230,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+ // navy band with a gold geometric lattice
+ const B0=46,B1=134;
+ const band=()=>{x.beginPath();x.rect(B0,B0,W-2*B0,H-2*B0);x.rect(B1,B1,W-2*B1,H-2*B1)};
+ band();x.fillStyle=G(0,0,W,H,["#091836","#12306b","#091836","#12306b","#091836"]);x.fill("evenodd");
+ x.save();band();x.clip("evenodd");x.strokeStyle="rgba(243,217,139,.34)";x.lineWidth=1.6;
+ for(let gx=B0+22;gx<W-B0;gx+=44)for(let gy=B0+22;gy<H-B0;gy+=44){x.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8-Math.PI/2,rr=i%2?12:19;x.lineTo(gx+Math.cos(a)*rr,gy+Math.sin(a)*rr)}x.closePath();x.stroke()}
+ x.restore();
+ // lab equipment in gold line-art
+ const PAL=["#f6d77a","#fff3c4","#9ec5ff","#d4a017","#cfe3ff","#f0c75a"],INK=GL;
  const ic={
   flask(c){const p=()=>{x.beginPath();x.moveTo(-6,-24);x.lineTo(-6,-6);x.lineTo(-22,20);x.quadraticCurveTo(-25,26,-18,26);x.lineTo(18,26);x.quadraticCurveTo(25,26,22,20);x.lineTo(6,-6);x.lineTo(6,-24);x.closePath()};p();x.save();x.clip();x.fillStyle=c;x.fillRect(-30,6,60,30);x.fillStyle="rgba(255,255,255,.6)";x.beginPath();x.arc(-6,14,3,0,7);x.arc(5,18,2.2,0,7);x.arc(0,10,1.8,0,7);x.fill();x.restore();p();x.stroke();x.beginPath();x.moveTo(-10,-24);x.lineTo(10,-24);x.stroke()},
   tube(c){x.save();x.rotate(-.42);x.beginPath();x.moveTo(-7,-26);x.lineTo(-7,14);x.arc(0,14,7,Math.PI,0,true);x.lineTo(7,-26);x.save();x.clip();x.fillStyle=c;x.fillRect(-12,-6,24,40);x.restore();x.stroke();x.beginPath();x.moveTo(-10,-26);x.lineTo(10,-26);x.stroke();x.restore()},
   beaker(c){x.beginPath();x.moveTo(-17,-22);x.lineTo(-17,20);x.quadraticCurveTo(-17,26,-11,26);x.lineTo(11,26);x.quadraticCurveTo(17,26,17,20);x.lineTo(17,-22);x.save();x.clip();x.fillStyle=c;x.fillRect(-20,-2,40,32);x.restore();x.stroke();x.beginPath();x.moveTo(-21,-22);x.lineTo(21,-22);x.moveTo(-17,-12);x.lineTo(-9,-12);x.moveTo(-17,-2);x.lineTo(-11,-2);x.moveTo(-17,8);x.lineTo(-9,8);x.stroke()},
-  atom(c){x.beginPath();x.arc(0,0,5,0,7);x.fillStyle=c;x.fill();for(let k=0;k<3;k++){x.save();x.rotate(k*Math.PI/3);x.beginPath();x.ellipse(0,0,25,9,0,0,7);x.stroke();x.fillStyle=PAL[(k+2)%6];x.beginPath();x.arc(25*Math.cos(k+1),9*Math.sin(k+1),3.4,0,7);x.fill();x.restore()}},
+  atom(c){for(let k=0;k<3;k++){x.save();x.rotate(k*Math.PI/3);x.beginPath();x.ellipse(0,0,25,9,0,0,7);x.stroke();x.fillStyle=PAL[(k*2+1)%6];x.beginPath();x.arc(25*Math.cos(k+1),9*Math.sin(k+1),3.6,0,7);x.fill();x.restore()}x.beginPath();x.arc(0,0,5.5,0,7);x.fillStyle=c;x.fill()},
   dna(c){for(let y=-24;y<=24;y+=6){const w=10*Math.sin(y/7);x.beginPath();x.moveTo(-w,y);x.lineTo(w,y);x.strokeStyle=c;x.stroke()}x.strokeStyle=INK;x.beginPath();for(let y=-26;y<=26;y+=2){const w=10*Math.sin(y/7);y===-26?x.moveTo(w,y):x.lineTo(w,y)}x.stroke();x.beginPath();for(let y=-26;y<=26;y+=2){const w=-10*Math.sin(y/7);y===-26?x.moveTo(w,y):x.lineTo(w,y)}x.stroke()},
-  lens(c){x.beginPath();x.arc(-4,-4,14,0,7);x.fillStyle="rgba(255,255,255,.55)";x.fill();x.stroke();x.beginPath();x.arc(-4,-4,9,3.6,5);x.strokeStyle=c;x.stroke();x.strokeStyle="#92400e";x.lineWidth=6;x.beginPath();x.moveTo(7,7);x.lineTo(22,22);x.stroke()},
+  lens(c){x.beginPath();x.arc(-4,-4,14,0,7);x.fillStyle="rgba(158,197,255,.35)";x.fill();x.stroke();x.beginPath();x.arc(-4,-4,9,3.6,5);x.strokeStyle=c;x.stroke();x.strokeStyle=INK;x.lineWidth=6;x.beginPath();x.moveTo(7,7);x.lineTo(22,22);x.stroke()},
   scope(c){x.save();x.rotate(-.5);x.fillStyle=c;x.fillRect(-5,-26,10,28);x.strokeRect(-5,-26,10,28);x.fillStyle=INK;x.fillRect(-3.5,-31,7,6);x.restore();x.beginPath();x.moveTo(-14,10);x.lineTo(8,10);x.stroke();x.beginPath();x.arc(8,2,15,-1.15,1.2);x.stroke();x.fillStyle=INK;x.fillRect(-18,22,36,6)}
  };
  const names=["flask","tube","atom","beaker","dna","lens","scope"];
- const put=(n,px,py,sz,k)=>{x.save();x.translate(px,py);x.scale(sz/50,sz/50);x.lineWidth=3.2;x.lineJoin="round";x.lineCap="round";x.strokeStyle=INK;x.fillStyle=PAL[k%6];ic[n](PAL[k%6]);x.restore()};
- let k=0;for(let px=232;px<=W-232;px+=134){put(names[k%7],px,83,58,k);put(names[(k+3)%7],px+67>W-232?px:px,H-83,58,k+2);k++}
- k=2;for(let py=232;py<=H-232;py+=134){put(names[k%7],83,py,58,k);put(names[(k+4)%7],W-83,py,58,k+1);k++}
- // outer frames
+ const put=(n,px,py,sz,k)=>{x.save();x.translate(px,py);x.scale(sz/50,sz/50);x.lineWidth=3.2;x.lineJoin="round";x.lineCap="round";x.strokeStyle=INK;ic[n](PAL[k%6]);x.restore()};
+ const mid=(B0+B1)/2;let k=0;
+ for(let px=268;px<=W-268;px+=150){put(names[k%7],px,mid,76,k);put(names[(k+3)%7],px,H-mid,76,k+2);k++}
+ k=2;for(let py=268;py<=H-268;py+=150){put(names[k%7],mid,py,76,k);put(names[(k+4)%7],W-mid,py,76,k+1);k++}
+ // frames: navy and rich gold
  const fr=(i,w,st)=>{x.lineWidth=w;x.strokeStyle=st;x.strokeRect(i,i,W-2*i,H-2*i)};
- fr(34,18,G(0,0,W,H,["#7a4b05","#f8e08e","#b8860b","#f8e08e","#7a4b05"]));
- fr(48,3,"#c8962e");fr(118,3,"#c8962e");
- x.lineWidth=6;x.strokeStyle=G(0,0,W,0,["#f59e0b","#ec4899","#8b5cf6","#06b6d4","#22c55e"]);x.strokeRect(125,125,W-250,H-250);
- // corner badges
- [["scope",96,96,0],["atom",W-96,96,1],["flask",96,H-96,2],["dna",W-96,H-96,3]].forEach(q=>{x.save();x.shadowColor="rgba(120,80,0,.4)";x.shadowBlur=12;x.fillStyle=G(q[1]-56,q[2]-56,q[1]+56,q[2]+56,["#fff8d6","#fffefa","#f6d77a"]);x.beginPath();x.arc(q[1],q[2],58,0,7);x.fill();x.restore();x.lineWidth=7;x.strokeStyle=G(q[1]-58,q[2]-58,q[1]+58,q[2]+58,["#f8e08e","#a16207","#f8e08e"]);x.beginPath();x.arc(q[1],q[2],58,0,7);x.stroke();x.lineWidth=2;x.strokeStyle="#c8962e";x.beginPath();x.arc(q[1],q[2],48,0,7);x.stroke();put(q[0],q[1],q[2],70,q[3]*2+1)});
+ fr(34,18,G(0,0,W,H,["#6b4204","#f8e08e","#b8860b","#f8e08e","#6b4204"]));
+ fr(B0,3,GL);fr(B1,5,G(0,0,W,H,["#a16207","#f8e08e","#a16207"]));fr(B1+10,2,"#b8860b");
+ [[B1+10,B1+10,1,1],[W-B1-10,B1+10,-1,1],[B1+10,H-B1-10,1,-1],[W-B1-10,H-B1-10,-1,-1]].forEach(q=>{x.save();x.translate(q[0],q[1]);x.scale(q[2],q[3]);x.strokeStyle="#a16207";x.lineWidth=3;x.beginPath();x.arc(0,0,60,0,Math.PI/2);x.stroke();x.beginPath();x.arc(0,0,40,0,Math.PI/2);x.stroke();x.fillStyle="#b8860b";x.beginPath();x.moveTo(66,66);x.lineTo(78,54);x.lineTo(90,66);x.lineTo(78,78);x.fill();x.restore()});
+ [["scope",110,110,0],["atom",W-110,110,1],["flask",110,H-110,2],["dna",W-110,H-110,3]].forEach(q=>{x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=14;x.fillStyle=G(q[1]-66,q[2]-66,q[1]+66,q[2]+66,["#f8e08e","#a16207","#f8e08e"]);x.beginPath();x.arc(q[1],q[2],68,0,7);x.fill();x.restore();x.fillStyle=G(q[1],q[2]-60,q[1],q[2]+60,["#14306f","#091836"]);x.beginPath();x.arc(q[1],q[2],58,0,7);x.fill();x.lineWidth=2;x.strokeStyle=GL;x.beginPath();x.arc(q[1],q[2],51,0,7);x.stroke();put(q[0],q[1],q[2],84,q[3]*2+1)});
  // headings
- T("\u2726   "+(o.org||"SCIENCE MARATHON")+"   \u2726",W/2,178,"700 32px "+SER,"#a16207","center","10px");
- T("CERTIFICATE",W/2,296,"700 124px "+SER,G(400,0,1350,0,["#8a5a0b","#e8b84a","#d97706","#db2777","#7c3aed"]),"center","8px");
- T(o.champ?"OF CHAMPIONSHIP":"OF EXCELLENCE",W/2,366,"700 48px "+SER,"#7c3aed","center","18px");
- x.strokeStyle=G(300,0,1450,0,["rgba(200,150,46,0)","#c8962e","#c8962e","rgba(200,150,46,0)"]);x.lineWidth=3;x.beginPath();x.moveTo(300,410);x.lineTo(W/2-30,410);x.moveTo(W/2+30,410);x.lineTo(1454,410);x.stroke();
- x.fillStyle="#d4a017";x.beginPath();x.moveTo(W/2,394);x.lineTo(W/2+16,410);x.lineTo(W/2,426);x.lineTo(W/2-16,410);x.fill();
- T("This certificate is proudly presented to",W/2,478,"italic 40px "+TXT,"#7a5a1a");
- // name
+ T("\u2726   "+(o.org||"SCIENCE MARATHON")+"   \u2726",W/2,186,"700 32px "+SER,"#7a4b05","center","10px");
+ x.save();x.shadowColor="rgba(60,35,0,.3)";x.shadowBlur=8;x.shadowOffsetY=3;T("CERTIFICATE",W/2,300,"700 120px "+SER,G(420,0,1340,0,GOLD),"center","8px");x.restore();
+ T(o.champ?"OF CHAMPIONSHIP":"OF EXCELLENCE",W/2,368,"700 46px "+SER,NAVY,"center","18px");
+ x.strokeStyle=G(320,0,1434,0,["rgba(161,98,7,0)","#a16207","#a16207","rgba(161,98,7,0)"]);x.lineWidth=3;x.beginPath();x.moveTo(320,412);x.lineTo(W/2-30,412);x.moveTo(W/2+30,412);x.lineTo(1434,412);x.stroke();
+ x.fillStyle="#a16207";x.beginPath();x.moveTo(W/2,396);x.lineTo(W/2+16,412);x.lineTo(W/2,428);x.lineTo(W/2-16,412);x.fill();
+ T("This certificate is proudly presented to",W/2,480,"italic 40px "+TXT,"#4a3610");
  let nm=o.name||"Student Name",fs=150;x.font=fs+"px "+SCR;while(x.measureText(nm).width>1180&&fs>70){fs-=6;x.font=fs+"px "+SCR}
- T(nm,W/2,628,fs+"px "+SCR,G(500,0,1250,0,["#9d174d","#be185d","#7c3aed"]));
- const nw=Math.min(1250,x.measureText(nm).width+160);x.strokeStyle=G(W/2-nw/2,0,W/2+nw/2,0,["rgba(212,160,23,0)","#d4a017","rgba(212,160,23,0)"]);x.lineWidth=4;x.beginPath();x.moveTo(W/2-nw/2,660);x.lineTo(W/2+nw/2,660);x.stroke();
- // body
- T("for achieving the  "+(o.champ?"HIGHEST OVERALL SCORE":"PERFECT / TOP SCORE")+"  ("+o.score+")",W/2,716,"700 40px "+TXT,"#3b2f12");
- let sub="in "+SUBJ+" Science  \u2022  "+o.lbl+(o.title?": "+o.title:"");let f2=38;x.font=f2+"px "+TXT;while(x.measureText(sub).width>1380&&f2>24){f2-=2;x.font=f2+"px "+TXT}
- T(sub,W/2,768,f2+"px "+TXT,"#3b2f12");
- T("\u2605  Keep shining \u2014 the future is yours!  \u2605",W/2,822,"italic 36px "+TXT,"#be185d");
- // footer: teacher medallion with the name written around the photo
- const im=document.querySelector(".hero img"),mx=262,my=985,TN="Mr. Ahmed Hussain";
- x.save();x.shadowColor="rgba(120,80,0,.4)";x.shadowBlur=16;x.fillStyle=G(mx-116,my-116,mx+116,my+116,["#fff6c8","#f0b429","#fff3b0","#a16207"]);x.beginPath();x.arc(mx,my,116,0,7);x.fill();x.restore();
- x.strokeStyle="#7a4b05";x.lineWidth=3;x.beginPath();x.arc(mx,my,116,0,7);x.stroke();x.beginPath();x.arc(mx,my,86,0,7);x.stroke();
- const arc=(t,r,bottom)=>{x.save();x.font="700 17px "+SER;x.fillStyle="#4a2f00";x.textAlign="center";const ch=[...t],ws=ch.map(q=>x.measureText(q).width+3),tot=ws.reduce((p,q)=>p+q,0);let cum=0;
+ T(nm,W/2,622,fs+"px "+SCR,NAVY);
+ const nw=Math.min(1250,x.measureText(nm).width+160);x.strokeStyle=G(W/2-nw/2,0,W/2+nw/2,0,["rgba(161,98,7,0)","#a16207","rgba(161,98,7,0)"]);x.lineWidth=4;x.beginPath();x.moveTo(W/2-nw/2,654);x.lineTo(W/2+nw/2,654);x.stroke();
+ T("for achieving the  "+(o.champ?"HIGHEST OVERALL SCORE":"PERFECT / TOP SCORE")+"  ("+o.score+")",W/2,716,"700 40px "+TXT,"#14213d");
+ let sub="in "+SUBJ+" Science  \u2022  "+o.lbl+(o.title?": "+o.title:"");let f2=38;x.font=f2+"px "+TXT;while(x.measureText(sub).width>1360&&f2>24){f2-=2;x.font=f2+"px "+TXT}
+ T(sub,W/2,768,f2+"px "+TXT,"#14213d");
+ T("\u2605  Keep shining \u2014 the future is yours!  \u2605",W/2,822,"italic 36px "+TXT,"#7a4b05");
+ // teacher medallion: the name written around the photo
+ const im=document.querySelector(".hero img"),mx=284,my=972,TN="Mr. Ahmed Hussain";
+ x.save();x.shadowColor="rgba(60,35,0,.45)";x.shadowBlur=16;x.fillStyle=G(mx-116,my-116,mx+116,my+116,["#fff3b0","#d4a017","#f8e08e","#8a5a0b"]);x.beginPath();x.arc(mx,my,116,0,7);x.fill();x.restore();
+ x.strokeStyle="#5c3a03";x.lineWidth=3;x.beginPath();x.arc(mx,my,116,0,7);x.stroke();x.beginPath();x.arc(mx,my,86,0,7);x.stroke();
+ const arc=(t,r,bottom)=>{x.save();x.font="700 17px "+SER;x.fillStyle=NAVY;x.textAlign="center";const ch=[...t],ws=ch.map(q=>x.measureText(q).width+3),tot=ws.reduce((p,q)=>p+q,0);let cum=0;
   ch.forEach((q,i)=>{const ar=(cum+ws[i]/2)/r-tot/r/2;cum+=ws[i];x.save();x.translate(mx,my);if(bottom){x.rotate(-ar);x.translate(0,r)}else{x.rotate(ar);x.translate(0,-r)}x.fillText(q,0,0);x.restore()});x.restore()};
  arc(TN.toUpperCase(),97,false);arc("\u2726 SCIENCE TEACHER \u2726",106,true);
  x.save();x.beginPath();x.arc(mx,my,82,0,7);x.clip();if(im&&im.complete&&im.naturalWidth){try{x.drawImage(im,mx-82,my-82,164,164)}catch(e){x.fillStyle="#e8d9a8";x.fillRect(mx-82,my-82,164,164)}}else{x.fillStyle="#e8d9a8";x.fillRect(mx-82,my-82,164,164)}x.restore();
  x.lineWidth=5;x.strokeStyle="#fff8dc";x.beginPath();x.arc(mx,my,83,0,7);x.stroke();
- // handwritten signature with a flourish
- let fz=74;x.font=fz+"px "+SCR;while(x.measureText(TN).width>290&&fz>26){fz-=4;x.font=fz+"px "+SCR}
- T(TN,420,my-6,fz+"px "+SCR,G(420,0,720,0,["#6d28d9","#be185d","#d97706"]),"left");
- x.strokeStyle=G(420,0,730,0,["#d97706","#be185d","#6d28d9"]);x.lineWidth=4;x.lineCap="round";x.beginPath();x.moveTo(420,my+22);x.bezierCurveTo(490,my+4,550,my+46,620,my+20);x.bezierCurveTo(660,my+8,700,my+26,730,my+14);x.stroke();
- T("Teacher\u2019s signature",420,my+62,"italic 26px "+TXT,"#a16207","left");
- T(o.phone||"",420,my+100,"700 28px "+TXT,"#3b2f12","left");
- // footer: date + code
- T("Date: "+(o.date||""),W-240,my-14,"700 32px "+TXT,"#3b2f12","right");
- T("Verification code: "+(o.code||""),W-240,my+30,"28px "+TXT,"#7a5a1a","right");
- T("\u2714 Official certificate",W-240,my+76,"italic 24px "+TXT,"#a16207","right");
+ // handwritten signature, single navy colour
+ const sx=440;let fz=130;x.font=fz+"px "+SIG;while(x.measureText(TN).width>335&&fz>40){fz-=4;x.font=fz+"px "+SIG}
+ T(TN,sx,my-4,fz+"px "+SIG,NAVY,"left");x.save();x.font=fz+"px "+SIG;x.lineWidth=1.8;x.strokeStyle=NAVY;x.textAlign="left";x.strokeText(TN,sx,my-4);x.restore();
+ x.strokeStyle=NAVY;x.lineWidth=3.5;x.lineCap="round";x.beginPath();x.moveTo(sx,my+22);x.bezierCurveTo(sx+70,my+6,sx+130,my+40,sx+200,my+18);x.bezierCurveTo(sx+240,my+8,sx+280,my+26,sx+320,my+14);x.stroke();
+ T("Teacher\u2019s signature",sx,my+62,"italic 26px "+TXT,"#7a4b05","left");
+ T(o.phone||"",sx,my+100,"700 28px "+TXT,NAVY,"left");
+ T("Date: "+(o.date||""),W-240,my-8,"700 32px "+TXT,NAVY,"right");
+ T("\u2714 Official certificate",W-240,my+40,"italic 26px "+TXT,"#7a4b05","right");
  // seal
- x.save();x.translate(W/2,950);
- x.fillStyle="#c026d3";x.beginPath();x.moveTo(-52,64);x.lineTo(-96,142);x.lineTo(-64,124);x.lineTo(-44,150);x.lineTo(-12,72);x.fill();
- x.fillStyle="#7c3aed";x.beginPath();x.moveTo(52,64);x.lineTo(96,142);x.lineTo(64,124);x.lineTo(44,150);x.lineTo(12,72);x.fill();
- x.shadowColor="rgba(120,80,0,.45)";x.shadowBlur=18;x.fillStyle=G(-110,-110,110,110,["#fff3b0","#f0b429","#a16207"]);x.beginPath();for(let i=0;i<48;i++){const a=i*Math.PI/24,r=i%2?94:108;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.shadowBlur=0;
- x.strokeStyle="#7a4b05";x.lineWidth=3;x.beginPath();x.arc(0,0,78,0,7);x.stroke();
+ x.save();x.translate(W/2,946);
+ x.fillStyle="#0b1f4b";x.beginPath();x.moveTo(-52,64);x.lineTo(-96,142);x.lineTo(-64,124);x.lineTo(-44,150);x.lineTo(-12,72);x.fill();
+ x.fillStyle="#14306f";x.beginPath();x.moveTo(52,64);x.lineTo(96,142);x.lineTo(64,124);x.lineTo(44,150);x.lineTo(12,72);x.fill();
+ x.shadowColor="rgba(60,35,0,.5)";x.shadowBlur=18;x.fillStyle=G(-110,-110,110,110,["#fff3b0","#f0b429","#8a5a0b"]);x.beginPath();for(let i=0;i<48;i++){const a=i*Math.PI/24,r=i%2?94:108;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill();x.shadowBlur=0;
+ x.strokeStyle="#5c3a03";x.lineWidth=3;x.beginPath();x.arc(0,0,78,0,7);x.stroke();
  x.fillStyle=G(0,-72,0,72,["#fff8d6","#f6c344"]);x.beginPath();x.arc(0,0,72,0,7);x.fill();
- T("\ud83c\udfc6",0,6,"56px serif","#000");T(o.champ?"CHAMPION":"TOP 1",0,52,"700 24px "+SER,"#5c3d00","center","2px");
+ T("\ud83c\udfc6",0,6,"56px serif","#000");T(o.champ?"CHAMPION":"TOP 1",0,52,"700 24px "+SER,"#3a2500","center","2px");
  x.restore();
  return c}
 function pdfBlob(c){
@@ -425,12 +426,12 @@ async function shPdf(){if(!CV)return;const b=pdfBlob(CV),f=new File([b],"Science
 const certBtns='<div style="display:flex;gap:8px;margin-top:12px"><button style="flex:1" onclick="dlPdf()">\u2b07\ufe0f Download PDF</button><button class="btn wa" style="flex:1" onclick="shPdf()">\ud83d\udcf2 Share to WhatsApp</button></div>';
 const today=()=>new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
 async function perfect(){
- const i=X.i,o={name:X.n,score:X.s+"/"+X.q.length+" \u2022 100%",lbl:lblOf(i),title:kindOf(i)==="L"?L[i][1]:"",champ:kindOf(i)==="F",teacher:CONFIG.teacher,phone:"\ud83d\udcde 0"+CONFIG.phone.slice(2),date:today(),code:CODEP+"-"+(i+1)+"-"+Date.now().toString(36).toUpperCase().slice(-5)};
+ const i=X.i,o={name:X.n,score:X.s+"/"+X.q.length+" \u2022 100%",lbl:lblOf(i),title:kindOf(i)==="L"?L[i][1]:"",champ:kindOf(i)==="F",teacher:CONFIG.teacher,phone:"\ud83d\udcde 0"+CONFIG.phone.slice(2),date:today()};
  const c=await drawCertCanvas(o);CV=c;const d=document.createElement("div");d.className="card";d.style.textAlign="center";
  d.innerHTML='<h3 style="margin-top:0">\ud83c\udf89 Perfect score! Here is your certificate</h3><img src="'+c.toDataURL("image/jpeg",.85)+'" alt="Your certificate" style="width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)">'+certBtns+'<p style="font-size:.85rem;opacity:.75">Tip: share it in your class group and let everyone see your success!</p>';
  $("exam").appendChild(d);fx.win()}
 async function drawCert(){
- const i=+$("cl").value,o={name:$("cn").value||"Student Name",score:$("cs").value||"\u2014",lbl:lblOf(i),title:kindOf(i)==="L"?L[i][1]:"",champ:kindOf(i)==="F",teacher:CONFIG.teacher,phone:"\ud83d\udcde 0"+CONFIG.phone.slice(2),date:today(),code:CODEP+"-"+(i+1)+"-"+Date.now().toString(36).toUpperCase().slice(-5)};
+ const i=+$("cl").value,o={name:$("cn").value||"Student Name",score:$("cs").value||"\u2014",lbl:lblOf(i),title:kindOf(i)==="L"?L[i][1]:"",champ:kindOf(i)==="F",teacher:CONFIG.teacher,phone:"\ud83d\udcde 0"+CONFIG.phone.slice(2),date:today()};
  $("cv").innerHTML='<p style="text-align:center">\u23f3 Creating certificate\u2026</p>';
  const c=await drawCertCanvas(o);CV=c;
  $("cv").innerHTML='<img src="'+c.toDataURL("image/jpeg",.85)+'" alt="Certificate" style="width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)">'+certBtns}
